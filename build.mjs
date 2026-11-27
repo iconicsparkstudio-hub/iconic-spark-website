@@ -15,6 +15,7 @@ const SITE = {
   email: 'azamkhan7722445@gmail.com',
   phone: '+923127722445',
   phoneLabel: '+92 312 7722445',
+  whatsapp: 'https://wa.me/923127722445?text=' + encodeURIComponent('Hi Iconic Spark, I have a project to discuss.'),
   founder: 'Azam Ali',
   location: 'Peshawar, Pakistan',
   youtube: 'https://www.youtube.com/@iconicspark1264/videos',
@@ -26,8 +27,8 @@ const SITE = {
 const HERO_VIDEO = '8XZPEl67VzA'; // Game Trailer Showreel 2026
 
 const NAV = [
-  ['index.html', 'Home'], ['games.html', 'Games'], ['worlds.html', 'WebXR Worlds'],
-  ['services.html', 'Services'], ['outsourcing.html', 'Outsourcing'], ['showreel.html', 'Showreel'], ['about.html', 'About'], ['privacy.html', 'Privacy'], ['contact.html', 'Contact'],
+  ['index.html', 'Home'], ['games.html', 'Games'], ['worlds.html', 'Worlds'],
+  ['services.html', 'Services'], ['outsourcing.html', 'Outsourcing'], ['showreel.html', 'Showreel'], ['blog.html', 'Blog'], ['about.html', 'About'], ['privacy.html', 'Privacy'], ['contact.html', 'Contact'],
 ];
 
 const SERVICES = [
@@ -166,6 +167,83 @@ const VIDEOS = [
 ];
 
 // [slug, page title, group, card title, card description].  Groups: vr | steam | android | ios
+const BLOG = [
+  { slug: 'outsource-game-development-pakistan', date: '2026-11-28', img: 'RIiGl-CD5O4', tags: ['Outsourcing', 'Guide'],
+    title: 'How to Outsource Game Development to Pakistan',
+    desc: 'A practical guide to outsourcing game, VR and 3D art work to a studio in Pakistan: what to hand over, how to protect your IP, and how to start small.',
+    body: [
+      ['p', 'Studios and agencies outsource for a simple reason: the work is there, the senior people are not. Hiring a full Unity or Unreal team in-house takes months. A studio that already ships products can start in days. Pakistan has become a serious option for this, and Iconic Spark works this way for clients in the United States, Canada, Australia, the United Kingdom and the Gulf.'],
+      ['h', 'Decide what you are handing over'],
+      ['p', 'Outsourcing does not have to mean the whole project. The common shapes are:'],
+      ['ul', ['A complete game or experience, from brief to store release.', 'One module of a larger product, such as multiplayer or a VR port.', 'An art pipeline: environments, characters, props, shaders and optimisation.', 'A dedicated team that joins your sprints and works to your backlog.']],
+      ['h', 'Protect your IP before you share anything'],
+      ['p', 'Sign an NDA first, and agree in writing who owns the output. Our terms are plain: you receive the source project files and full IP transfer on completion, and for white-label work we deliver under your brand with your NDA and IP terms.'],
+      ['h', 'Insist on seeing builds, not reports'],
+      ['p', 'A weekly status email tells you very little. Ask for something you can run. We host private staging builds on our own servers throughout development, so a client can open the latest version in a browser at any time.'],
+      ['h', 'Start with a prototype'],
+      ['p', 'If you have not worked with a studio before, do not start with the full budget. A prototype sprint is a short paid proof-of-concept that tests both the idea and the team. If it goes well you continue with confidence; if not, you have lost little.'],
+      ['h', 'Check what they have shipped'],
+      ['p', 'A portfolio of mock-ups is not the same as live products. Look for store listings and playable links. Ours are public: titles on the Meta Horizon Store and Steam, and ten WebXR worlds running live in the browser.'],
+    ] },
+  { slug: 'what-is-webxr', date: '2026-11-28', img: 'jeFByoiNYZI', tags: ['WebXR', 'Explainer'],
+    title: 'What Is WebXR, and Why "No Install" Matters',
+    desc: 'WebXR runs 3D and VR experiences straight from a web link on headsets, desktops and phones. Here is what it is good for and how we use it.',
+    body: [
+      ['p', 'WebXR is a web standard that lets a browser run immersive 3D content. The same link opens on a VR headset, a laptop and a phone. Nobody visits an app store, and nobody waits for a download.'],
+      ['h', 'Why that matters'],
+      ['ul', ['Reach: anyone with a link can take part, which suits classrooms, events and sales demos.', 'One build: headset, desktop and mobile users share the same experience.', 'Instant updates: you publish a new version and everyone has it on their next visit.', 'No store review between you and your audience.']],
+      ['h', 'What it is good for'],
+      ['p', 'WebXR fits education, training, virtual exhibits, product showcases and multiplayer social spaces. It is less suited to the heaviest high-fidelity games, where a native build still has the edge.'],
+      ['h', 'How we use it'],
+      ['p', 'Iconic Spark runs a production platform of ten browser-native 3D worlds, covering marine life, human anatomy, earth science and ancient Egypt. They are hosted on our own virtual private servers, versioned and maintained as live products. Because we host them ourselves, clients get dedicated infrastructure, private staging environments and control over where their data lives.'],
+      ['p', 'We also publish browser-playable releases of our own titles, including Pharaoh’s Vault Escape Room and Archimedes, so people can try them with no headset at all.'],
+    ] },
+  { slug: 'ai-operable-digital-twins', date: '2026-11-28', img: 'FVd3r8XrWJs', tags: ['Digital Twins', 'Spatial AI'],
+    title: 'Digital Twins You Can Talk To: The AI Layer on Captured Reality',
+    desc: 'A digital twin is a photoreal 3D copy of a real place or machine. Adding an AI-operable layer lets people and agents query and command it in plain language.',
+    body: [
+      ['p', 'A digital twin is a faithful 3D copy of something real: a building, a plant room, a machine, a site. Most twins stop at being something you can look at. The interesting step is making them something you can operate.'],
+      ['h', 'From captured reality to a working model'],
+      ['p', 'We start from captured reality: scans, photogrammetry and 3D scenes. From that we build photoreal reconstructions, and where it matters we make them animated, or 4D, so that moving parts and processes are represented as well as surfaces.'],
+      ['h', 'The AI layer'],
+      ['p', 'On top of the reconstruction sits a simulation layer that AI agents can drive. Instead of clicking through menus, you ask the twin a question or give it an instruction in natural language. This is what people mean by Physical AI and Spatial AI: AI that understands and acts within a model of the physical world.'],
+      ['h', 'Where it is useful'],
+      ['ul', ['Training: staff practise procedures in a copy of their real workplace.', 'Inspection: review a site remotely and query what you are looking at.', 'Planning: test a change in the twin before making it in the real space.', 'Operations: give teams and agents a shared, current picture of a facility.']],
+      ['p', 'We deliver these to headset, desktop and browser, using the same real-time engines and WebXR platform that run our games and virtual worlds.'],
+    ] },
+  { slug: 'dedicated-team-vs-fixed-scope', date: '2026-11-28', img: 'zvx9KYJ7S-g', tags: ['Outsourcing', 'Guide'],
+    title: 'Dedicated Team or Fixed Scope? Choosing How to Work With a Studio',
+    desc: 'Four ways to engage an outsourcing studio, and how to tell which one fits your project: fixed scope, dedicated team, white-label and prototype sprint.',
+    body: [
+      ['p', 'The way you hire a studio matters as much as which studio you hire. Pick the wrong model and a good team will still feel like a bad fit. These are the four we offer, and when each one makes sense.'],
+      ['h', 'Fixed-scope delivery'],
+      ['p', 'Defined milestones, agreed deliverables, fixed price. Choose this when you know what you want and it is one experience or module. It gives you cost certainty; the trade-off is that changes mid-project need to be re-scoped.'],
+      ['h', 'Dedicated team'],
+      ['p', 'A ring-fenced Unity, Unreal or 3D art team that works inside your pipeline and sprint cadence. Choose this when the work is ongoing, the backlog will change, or you need extra capacity for months without hiring in-house.'],
+      ['h', 'White-label subcontracting'],
+      ['p', 'We deliver under your brand, with your NDA and IP terms. Choose this if you are an agency or studio that has won work and needs a production partner your client never has to see.'],
+      ['h', 'Prototype sprint'],
+      ['p', 'A short paid proof-of-concept. Choose this when the idea is unproven or you have not worked with us before. It answers two questions cheaply: does the concept work, and is this team good?'],
+      ['h', 'A quick way to decide'],
+      ['ul', ['Clear spec, one deliverable: fixed scope.', 'Evolving product, long timeline: dedicated team.', 'Your client, your brand: white-label.', 'Not sure yet: prototype sprint first.']],
+    ] },
+  { slug: 'webxr-football-build-on-7news', date: '2026-11-28', img: 'gzjs31G0H6Q', tags: ['News', 'WebXR'],
+    title: 'Our Multiplayer WebXR Football Build Was Featured on 7NEWS',
+    desc: 'The WebXR Football Mindset Experience, a cross-platform multiplayer sports-psychology build by Iconic Spark, was picked up by Australian national news.',
+    body: [
+      ['p', 'One of our builds made it onto Australian national news. The WebXR Football Mindset Experience, shown as Brains, Boots & Beyond VR, was picked up in coverage by 7NEWS.'],
+      ['h', 'What the build is'],
+      ['p', 'It is a cross-platform sports-psychology experience for football. Players join the same session from a VR headset or a desktop browser, so a group can take part together without everyone needing a headset.'],
+      ['h', 'Why we built it for the web'],
+      ['p', 'Running in the browser removes the biggest barrier for a programme like this: installation. Participants open a link and they are in. That is the same reason we use WebXR for our education and exhibit worlds.'],
+      ['h', 'Try it'],
+      ['p', 'The build is playable in the browser, and there is a video walkthrough on our channel. If you are planning something similar for sport, education or training, we would be glad to talk it through.'],
+    ] },
+];
+const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const blogCard = b => `<article class="card reveal"><a class="thumb" href="blog-${b.slug}.html" aria-label="${esc(b.title)}"><span class="ph" aria-hidden="true">${esc(b.tags[0])}</span><img src="${yt(b.img)}" data-yt="${b.img}" alt="" loading="lazy" decoding="async"></a>
+  <div class="card-body"><div class="tags">${b.tags.map(t => `<span>${t}</span>`).join('')}<span>${fmtDate(b.date)}</span></div><h3><a href="blog-${b.slug}.html">${esc(b.title)}</a></h3><p>${esc(b.desc)}</p>
+  <div class="card-links">${linkArrow(`blog-${b.slug}.html`, 'Read article')}</div></div></article>`;
 const LEGAL = [
   ['privacy-policy', 'Privacy Policy', 'vr', 'Box By Box: Unbox It', 'Our general games policy, with the terms for Box By Box: Unbox It on Meta Horizon Store and Steam.'],
   ['privacy-policy-card-shop-rivals', 'Privacy Policy — Card Shop Rivals', 'vr', 'Card Shop Rivals', 'Policy for Card Shop Rivals on Meta Horizon Store and Steam.'],
@@ -247,6 +325,32 @@ const PLAY = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><p
 const SPARK = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2DF4A1"/><path d="M22.6 5.5L10 22.4h8.2l-1.6 12.1L29.9 17h-8.6z" fill="#06281a"/></svg>';
 const STAR = '<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0l4.2 15.8L40 20l-15.8 4.2L20 40l-4.2-15.8L0 20l15.8-4.2z"/></svg>';
 const ext = 'target="_blank" rel="noopener"';
+const I_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>';
+const I_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg>';
+const I_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 01-12.600 7.400L3 20l1.200-5A8.500 8.500 0 1121 11.500z"/></svg>';
+const I_BRIEF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19l-4 1z"/></svg>';
+const iconBtn = (href, label, icon, cls = '', extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${icon} ${label}</a>`;
+const quickBtns = (cls = '') => iconBtn(`tel:${SITE.phone}`, 'Call us', I_PHONE, cls) + iconBtn(SITE.whatsapp, 'WhatsApp', I_CHAT, cls, ext) + iconBtn(`mailto:${SITE.email}`, 'Email', I_MAIL, cls);
+const STRIP_A = () => `
+<section class="sheet strip red"><div class="container wrap reveal"><div><h2>Have a project in mind?</h2><p>Get a scoped plan, a team and a timeline. No obligation.</p></div>
+  <div class="hero-actions">${btn('contact.html', 'Get a free quote', 'white')}${quickBtns('ghost')}</div></div></section>
+`;
+const STRIP_B = () => `
+<section class="sheet strip ink"><div class="container wrap reveal"><div><h2>Need a dedicated team?</h2><p>Unity, Unreal, VR / AR and 3D art capacity, working inside your pipeline under your NDA.</p></div>
+  <div class="hero-actions">${btn('outsourcing.html', 'Hire a team')}${btn('contact.html', 'Book a call', 'ghost')}</div></div></section>
+`;
+// Drops a call-to-action strip between content sections on the main pages
+function withStrips(body) {
+  const parts = body.split('<section class="sheet');
+  if (parts.length < 4) return body;
+  let out = parts[0];
+  for (let i = 1; i < parts.length; i++) {
+    if (i === 3) out += STRIP_A().trim() + '\n\n';
+    if (i === 5) out += STRIP_B().trim() + '\n\n';
+    out += '<section class="sheet' + parts[i];
+  }
+  return out;
+}
 const btn = (href, label, cls = '', extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${label} ${ARROW}</a>`;
 const linkArrow = (href, label, extra = '') => `<a class="link-arrow" href="${href}" ${extra}>${label} ${ARROW}</a>`;
 const head2 = (a, b, kicker = '', p = '') => `<div class="sec-head reveal"><div>${kicker ? `<div class="sec-kicker">${kicker}</div>` : ''}<h2><span>${a}</span><span class="outline">${b}</span></h2></div>${p ? `<p>${p}</p>` : ''}</div>`;
@@ -277,7 +381,7 @@ const stats = () => `<div class="stats reveal">${[['10', 'Live WebXR worlds, sel
 const pageHero = (title, sub, crumb, img = HERO_VIDEO) => `<section class="page-hero"><div class="hero-bg"><img src="${yt(img)}" data-yt="${img}" alt="" fetchpriority="high"></div><div class="container">
   <div class="crumbs"><a href="index.html">Home</a><i>/</i>${crumb}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></section>`;
 
-function layout({ file, title, desc = SITE.desc, body, cta = true, ld: pageLd = [] }) {
+function layout({ file, title, desc = SITE.desc, body, cta = true, strips = true, ld: pageLd = [], ogImage }) {
   const canon = `${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
   const full = file === 'index.html' ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
   const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/assets/img/logo-full.png', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'], description: SITE.desc, areaServed: ['United States', 'Canada', 'Australia', 'United Kingdom', 'Gulf region'], knowsAbout: ['Game development outsourcing', 'Unity development', 'Unreal Engine development', 'VR development', 'AR development', 'WebXR', 'Digital twins', 'Spatial AI', '3D game art', 'Multiplayer networking'] };
@@ -294,7 +398,7 @@ function layout({ file, title, desc = SITE.desc, body, cta = true, ld: pageLd = 
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
-<meta property="og:image" content="${yt(HERO_VIDEO)}">
+<meta property="og:image" content="${ogImage || yt(HERO_VIDEO)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0f10">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
@@ -310,13 +414,13 @@ ${[...(file === 'index.html' ? [ld] : []), ...pageLd].map(x => `<script type="ap
 <header class="site-header"><div class="container bar">
   <a class="brand" href="index.html" aria-label="${SITE.name} home"><img src="assets/img/logo-mark.png" alt=""><span>Iconic <b>Spark</b></span></a>
   <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  <nav class="nav" id="nav" aria-label="Primary"><ul>${NAV.map(([h, l]) => `<li><a href="${h}"${h === file || (h === 'privacy.html' && file.startsWith('privacy')) ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
-  ${btn('contact.html', 'Start a project', 'sm header-cta')}
+  <nav class="nav" id="nav" aria-label="Primary"><ul>${NAV.map(([h, l]) => `<li${h === 'index.html' || h === 'contact.html' ? ' class="m-only"' : ''}><a href="${h}"${h === file || (h === 'privacy.html' && file.startsWith('privacy')) || (h === 'blog.html' && file.startsWith('blog')) ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
+  ${btn('contact.html', 'Hire us', 'sm header-cta')}
 </div></header>
 <main id="main">
-${body}
+${strips && cta ? withStrips(body) : body}
 ${cta ? `<section class="cta"><div class="container wrap reveal"><h2><span>Let’s build</span><br><span class="outline">Together</span></h2>
-  <div><p>Tell us what you are making. We reply with a scoped plan, a team and a timeline, and a prototype sprint if you want to test us first.</p>${btn('contact.html', 'Start a project', 'dark')}</div></div></section>` : ''}
+  <div><p>Tell us what you are making. We reply with a scoped plan, a team and a timeline, and a prototype sprint if you want to test us first.</p><div class="hero-actions">${btn('contact.html', 'Start a project', 'dark')}${quickBtns('ghost')}</div></div></div></section>` : ''}
 </main>
 <footer class="site-footer"><div class="container">
   <div class="footer-grid">
@@ -332,6 +436,12 @@ ${cta ? `<section class="cta"><div class="container wrap reveal"><h2><span>Let�
   <div class="footer-bottom"><span>© <span id="year">2026</span> ${SITE.name}. All rights reserved.</span>
     <ul><li><a href="privacy.html">Privacy policies</a></li>${LEGAL_GROUPS.map(([g, l]) => `<li><a href="privacy.html#${g}">${l}</a></li>`).join('')}</ul></div>
 </div></footer>
+<div class="fab" aria-label="Quick contact">
+  <a href="${SITE.whatsapp}" ${ext} class="fab-wa">${I_CHAT}<span>WhatsApp</span></a>
+  <a href="tel:${SITE.phone}" class="fab-call">${I_PHONE}<span>Call</span></a>
+  <a href="mailto:${SITE.email}" class="fab-mail">${I_MAIL}<span>Email</span></a>
+  <a href="contact.html" class="fab-main">${I_BRIEF}<span>Get a quote</span></a>
+</div>
 <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player"><div class="modal-box"><div class="modal-bar"><span class="modal-title"></span><button class="modal-close" type="button">Close ✕</button></div><div class="modal-frame"></div></div></div>
 <script src="assets/js/main.js" defer></script>
 </body>
@@ -349,7 +459,7 @@ pages.push({ file: 'index.html', title: 'Home', body: `
     <div class="eyebrow">${SITE.tagline}</div>
     <h1 class="display"><span class="row">We build</span><span class="row"><span class="pill-img"><img src="${yt('dwPZFLN05uU')}" data-yt="dwPZFLN05uU" alt=""></span><span class="outline">Worlds</span></span></h1>
     <p class="hero-sub">Games, VR / AR / MR and WebXR experiences, and the AI layer on captured reality: photoreal, animated 4D, AI-operable digital twins for enterprise.</p>
-    <div class="hero-actions">${btn('games.html', 'Our projects')}<button class="btn ghost" type="button" data-video="${HERO_VIDEO}" data-title="Game Trailer Showreel 2026">Watch showreel ${PLAY}</button></div>
+    <div class="hero-actions">${btn('contact.html', 'Start a project')}${btn('outsourcing.html', 'Hire a team', 'ghost')}<button class="btn ghost" type="button" data-video="${HERO_VIDEO}" data-title="Game Trailer Showreel 2026">Watch showreel ${PLAY}</button></div>
     <div class="hero-meta"><span>Meta Horizon Store</span><span>Steam</span><span>WebXR</span><span>App Store</span><span>Google Play</span></div>
   </div></section>
 
@@ -393,6 +503,12 @@ pages.push({ file: 'index.html', title: 'Home', body: `
 <section class="sheet"><div class="container">
   ${head2('Working', 'With', 'Partners', 'White-label, subcontract and co-development partner to studios, agencies and platforms. References on request, subject to each client’s NDA.')}
   ${clients()}
+</div></section>
+
+<section class="sheet alt"><div class="container">
+  ${head2('From the', 'Blog', 'Insights', 'Guides and news on game development, VR, WebXR and outsourcing.')}
+  <div class="grid c3">${BLOG.slice(0, 3).map(blogCard).join('')}</div>
+  <div class="center mt">${btn('blog.html', 'All articles', 'dark')}</div>
 </div></section>` });
 
 const gameFilters = [['all', 'All'], ['published', 'Published'], ['originals', 'Original IP'], ['webxr', 'Browser / WebXR'], ['education', 'Education & training']];
@@ -432,7 +548,7 @@ pages.push({ file: 'services.html', title: 'Services', desc: 'Digital twins, Phy
 ${pageHero('What <span class="outline">We do</span>', 'Senior Unity, Unreal and spatial-computing capacity, from a single prototype to a full embedded team.', 'Services', 'FVd3r8XrWJs')}
 <section class="sheet"><div class="container">
   ${head2('Our', 'Services', 'Capabilities')}
-  <div class="grid c3">${SERVICES.map(([t, d], i) => `<div class="tile reveal" id="s${i + 1}"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
+  <div class="grid c3">${SERVICES.map(([t, d], i) => `<div class="tile reveal" id="s${i + 1}"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p>${linkArrow('contact.html?topic=' + encodeURIComponent(t), 'Get a quote')}</div>`).join('')}
     <div class="tile reveal" style="background:var(--primary);border-color:var(--primary)"><div class="ico" style="background:var(--primary-ink);color:var(--primary)">?</div><h3>Something else</h3><p style="color:var(--primary-ink)">If it is real-time and interactive, we have probably built something close to it.</p>${linkArrow('contact.html', 'Ask us')}</div></div>
 </div></section>
 <section class="sheet dark"><div class="container">
@@ -470,7 +586,8 @@ ${pageHero('Outsource to <span class="outline">Pakistan</span>', 'Game developme
 
 <section class="sheet dark"><div class="container">
   ${head2('Who you', 'Can hire', 'Roles and skills', 'Hire one specialist, a full cross-discipline team, or anything in between.')}
-  <div class="grid c3">${OUTSOURCE_ROLES.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  <div class="grid c3">${OUTSOURCE_ROLES.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p>${linkArrow('contact.html?topic=' + encodeURIComponent('Hire: ' + t), 'Hire now')}</div>`).join('')}</div>
+  <div class="center mt">${btn('contact.html?topic=' + encodeURIComponent('Dedicated team'), 'Request a team')}</div>
 </div></section>
 
 <section class="sheet"><div class="container">
@@ -542,7 +659,7 @@ ${pageHero('Let’s <span class="outline">Talk</span>', 'Tell us about the proje
       <div class="full"><button class="btn dark" type="submit">Send brief ${ARROW}</button></div>
       <p class="form-note full" id="form-status" role="status">Sending opens your email app with the brief filled in.</p>
     </form></div>
-  <aside class="contact-card reveal"><h3>Direct line</h3><dl>
+  <aside class="contact-card reveal"><h3>Direct line</h3><div class="hero-actions" style="margin-bottom:10px">${quickBtns('sm')}</div><dl>
     <dt>Founder &amp; CEO</dt><dd>${SITE.founder}</dd>
     <dt>Email</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd>
     <dt>Phone</dt><dd><a href="tel:${SITE.phone}">${SITE.phoneLabel}</a></dd>
@@ -586,7 +703,7 @@ ${pageHero(label.replace('Privacy Policy', 'Privacy <span class="outline">Policy
 <section class="sheet"><div class="container"><div class="prose">${legacyProse(slug)}
 <h3>Other policies</h3><ul>${LEGAL.filter(l => l[0] !== slug).map(([s, l]) => `<li><a href="${s}.html">${l}</a></li>`).join('')}<li><a href="privacy.html">All privacy policies</a></li></ul></div></div></section>` });
 
-pages.push({ file: 'privacy.html', title: 'Privacy Policies', desc: 'Privacy policies for Iconic Spark VR, Steam, Android and iOS games and apps.', cta: false, body: `
+pages.push({ file: 'privacy.html', strips: false, title: 'Privacy Policies', desc: 'Privacy policies for Iconic Spark VR, Steam, Android and iOS games and apps.', cta: false, body: `
 ${pageHero('Privacy <span class="outline">Policies</span>', 'How our games and apps handle your information, by platform. Pick the policy for the game you are playing.', 'Privacy')}
 <section class="sheet"><div class="container">
   <div class="chips filters reveal">${LEGAL_GROUPS.map(([g, l]) => `<a class="chip" href="#${g}">${l}</a>`).join('')}</div>
@@ -596,6 +713,27 @@ ${pageHero('Privacy <span class="outline">Policies</span>', 'How our games and a
   <div class="split reveal"><div><div class="sec-kicker">Questions</div><p class="lead"><strong>Something not covered here?</strong> Ask us and we will answer directly.</p></div>
   <div><p>For any privacy question or a data request about an Iconic Spark game or app, email <a href="mailto:${SITE.email}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.email}</a> or call <a href="tel:${SITE.phone}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.phoneLabel}</a>.</p>${btn('contact.html', 'Contact us', 'dark')}</div></div>
 </div></section>` });
+
+pages.push({ file: 'blog.html', title: 'Blog — Game Development, VR, WebXR and Outsourcing', desc: 'Guides and news from Iconic Spark on game development, VR / AR, WebXR, digital twins and outsourcing to Pakistan.', body: `
+${pageHero('The <span class="outline">Blog</span>', 'Guides and news on game development, VR, WebXR, digital twins and outsourcing.', 'Blog', 'vRUVZNNoI-M')}
+<section class="sheet"><div class="container">
+  <div class="grid c3">${BLOG.map(blogCard).join('')}</div>
+</div></section>` });
+for (const b of BLOG) pages.push({ file: `blog-${b.slug}.html`, title: b.title, desc: b.desc, strips: false, ogImage: yt(b.img),
+  ld: [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: b.title, description: b.desc, datePublished: b.date, dateModified: b.date, image: yt(b.img), author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/assets/img/logo-full.png' } }, mainEntityOfPage: `${SITE.url}/blog-${b.slug}` }],
+  body: `
+<section class="page-hero"><div class="hero-bg"><img src="${yt(b.img)}" data-yt="${b.img}" alt="" fetchpriority="high"></div><div class="container">
+  <div class="crumbs"><a href="index.html">Home</a><i>/</i><a href="blog.html">Blog</a><i>/</i>${b.tags[0]}</div>
+  <h1 style="font-size:clamp(38px,5.4vw,84px);max-width:1100px">${esc(b.title)}</h1><p>${fmtDate(b.date)} · ${SITE.name}</p></div></section>
+<section class="sheet"><div class="container"><div class="split wide-left">
+  <article class="prose"><p style="font-size:16px;color:var(--accent);font-weight:400">${esc(b.desc)}</p>
+  ${b.body.map(([k, v]) => k === 'h' ? `<h3>${esc(v)}</h3>` : k === 'ul' ? `<ul>${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(v)}</p>`).join('\n')}
+  <div class="hero-actions" style="margin-top:40px">${btn('contact.html?topic=' + encodeURIComponent(b.title), 'Talk to us about this', 'dark')}${linkArrow('blog.html', 'All articles')}</div></article>
+  <aside class="contact-card" style="position:sticky;top:110px"><h3>Need a team for this?</h3><p>Tell us what you are building. We reply with a scoped plan, a team and a timeline.</p>
+    <div class="hero-actions" style="margin:22px 0">${btn('contact.html', 'Get a free quote', 'sm')}${btn('outsourcing.html', 'Hire a team', 'sm ghost')}</div>
+    <div class="hero-actions">${quickBtns('sm ghost')}</div>
+    <dl><dt>More articles</dt>${BLOG.filter(x => x !== b).slice(0, 3).map(x => `<dd style="margin-top:10px"><a href="blog-${x.slug}.html">${esc(x.title)}</a></dd>`).join('')}</dl></aside>
+</div></div></section>` });
 
 pages.push({ file: '404.html', title: 'Page not found', cta: false, body: `
 <section class="hero"><div class="hero-bg"><img src="${yt(HERO_VIDEO)}" data-yt="${HERO_VIDEO}" alt=""></div><div class="container"><div class="eyebrow">Error 404</div>
@@ -640,7 +778,7 @@ ${GAMES.map(g => `- ${g.t} (${g.tags.join(', ')}): ${g.d}`).join('\n')}
 ${OUTSOURCE_FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 
 ## Pages
-${[['', 'Home'], ['outsourcing', 'Outsourcing and dedicated teams'], ['services', 'Services'], ['games', 'Games and projects'], ['worlds', 'Live WebXR worlds'], ['showreel', 'Showreel'], ['about', 'About the studio'], ['contact', 'Contact'], ['privacy', 'Privacy policies']].map(([u, l]) => `- [${l}](${SITE.url}/${u})`).join('\n')}
+${[['', 'Home'], ['outsourcing', 'Outsourcing and dedicated teams'], ['services', 'Services'], ['games', 'Games and projects'], ['worlds', 'Live WebXR worlds'], ['showreel', 'Showreel'], ['about', 'About the studio'], ['contact', 'Contact'], ['privacy', 'Privacy policies'], ['blog', 'Blog'], ...BLOG.map(b => ['blog-' + b.slug, 'Article: ' + b.title])].map(([u, l]) => `- [${l}](${SITE.url}/${u})`).join('\n')}
 `);
 // Old Google Sites address /home -> /
 fs.writeFileSync(path.join(OUT, 'home.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${SITE.name}</title><link rel="canonical" href="${SITE.url}/"><meta http-equiv="refresh" content="0; url=./"><meta name="robots" content="noindex"></head><body><a href="./">Continue to ${SITE.name}</a></body></html>
