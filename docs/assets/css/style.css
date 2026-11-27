@@ -490,3 +490,11 @@ a.thumb { cursor: pointer; }
 
 /* phones: stop the browser pull-to-refresh so a pull at the top goes to the previous page */
 html, body { overscroll-behavior-y: none; }
+
+/* page-transition panels: pure, bright brand red / yellow / blue */
+.curtain i:nth-child(1) { background: #EE1C25; }
+.curtain i:nth-child(2) { background: #FFC400; }
+.curtain i:nth-child(3) { background: #2F5FE0; }
+.site-header::before, .footer-bottom { --stripe: linear-gradient(90deg, #EE1C25 0 33.33%, #FFC400 33.33% 66.66%, #2F5FE0 66.66%); }
+.site-header::before { background: var(--stripe); }
+.footer-bottom { border-image: var(--stripe) 1; }
