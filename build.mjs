@@ -27,7 +27,7 @@ const HERO_VIDEO = '8XZPEl67VzA'; // Game Trailer Showreel 2026
 
 const NAV = [
   ['index.html', 'Home'], ['games.html', 'Games'], ['worlds.html', 'WebXR Worlds'],
-  ['services.html', 'Services'], ['showreel.html', 'Showreel'], ['about.html', 'About'], ['privacy.html', 'Privacy'], ['contact.html', 'Contact'],
+  ['services.html', 'Services'], ['outsourcing.html', 'Outsourcing'], ['showreel.html', 'Showreel'], ['about.html', 'About'], ['privacy.html', 'Privacy'], ['contact.html', 'Contact'],
 ];
 
 const SERVICES = [
@@ -48,6 +48,35 @@ const ENGAGE = [
   ['Dedicated Team', 'A ring-fenced Unity, Unreal or 3D art team working inside your pipeline and sprint cadence.'],
   ['White-Label Subcontracting', 'We deliver under your brand, with your NDA and IP terms. We already do this for agencies in the US, Canada, Australia and the UK.'],
   ['Prototype Sprint', 'A short paid proof-of-concept so you can validate the concept and our quality before committing to full production.'],
+];
+const OUTSOURCE_ROLES = [
+  ['Unity Developers', 'C#, URP / HDRP, mobile, PC, console and XR builds.'],
+  ['Unreal Engine Developers', 'Real-time PC and VR production in Unreal Engine.'],
+  ['VR / AR / MR Engineers', 'Meta Quest SDK, SteamVR, mixed reality and Horizon Store publishing.'],
+  ['WebXR Engineers', 'Browser-native 3D worlds for headset, desktop and mobile, with no install.'],
+  ['Multiplayer Engineers', 'Photon Fusion and PUN2: synchronised sessions, voice, avatars, persistence.'],
+  ['3D Artists', 'Environment art, hard-surface and organic modelling, PBR texturing.'],
+  ['2D Artists & Designers', 'Concept, UI and game design alongside the engineering team.'],
+  ['Technical Artists', 'Shaders, VFX and optimisation for mobile-class and standalone VR hardware.'],
+  ['Digital Twin & Spatial AI', 'Photoreal 4D reconstructions of real spaces with an AI-operable layer.'],
+];
+const OUTSOURCE_STEPS = [
+  ['Brief & NDA', 'Tell us what you are building. We sign your NDA and agree IP terms before any detail is shared.'],
+  ['Scope & Team', 'We reply with a scoped plan, the people who will work on it, and a timeline.'],
+  ['Prototype Sprint', 'Optional short paid proof-of-concept, so you can check our quality before committing.'],
+  ['Production', 'We work inside your pipeline and sprint cadence. You review private staging builds from a browser at any time.'],
+  ['Delivery', 'Source project files and full IP transfer, store submission, then maintenance and SDK updates if you want them.'],
+];
+const OUTSOURCE_FAQ = [
+  ['What can I outsource to Iconic Spark?', 'Full games and apps, or a specific part of one: Unity and Unreal development, VR, AR, MR and WebXR experiences, multiplayer networking, 3D and 2D art, technical art, digital twins and enterprise VR training. You can hand us a whole project or add our people to your own team.'],
+  ['Where is the team based, and who do you work with?', 'The studio is in Peshawar, Pakistan. We deliver for clients in the United States, Canada, Australia, the United Kingdom and the Gulf, including as a white-label partner for studios and agencies.'],
+  ['Can I hire a dedicated team in Pakistan?', 'Yes. We provide a ring-fenced Unity, Unreal or 3D art team that works inside your pipeline and sprint cadence, as staff augmentation without you hiring in-house.'],
+  ['Can you work under our brand and NDA?', 'Yes. White-label subcontracting is one of our main ways of working: we deliver under your brand, with your NDA and IP terms.'],
+  ['Who owns the code and the IP?', 'You do. You receive the source project files and full IP transfer on completion.'],
+  ['How do we see progress during development?', 'We host private staging builds on our own servers throughout development, so you can review the latest build from a browser at any time.'],
+  ['Can we test you before committing to a full project?', 'Yes. A prototype sprint is a short paid proof-of-concept that lets you validate the idea and our quality first.'],
+  ['Which engines and platforms do you cover?', 'Unity (URP / HDRP) and Unreal Engine, on Meta Quest, Steam and SteamVR, WebXR and WebGL, Android, iOS and PC. We also handle store submission for Meta Horizon Store, Steam, App Store and Google Play.'],
+  ['How do we start?', 'Send a short brief through the contact page, email azamkhan7722445@gmail.com or call +92 312 7722445. We reply with a scoped plan, a team and a timeline.'],
 ];
 const YOU_GET = [
   'Source project files and full IP transfer on completion.',
@@ -136,18 +165,47 @@ const VIDEOS = [
   ['uv-5pcw5I2Y', '3D Product Modelling & Animation Showcase', 'art'],
 ];
 
-// [slug, page title, group, card title, card description].  Groups: vr | android | ios
+// [slug, page title, group, card title, card description].  Groups: vr | steam | android | ios
 const LEGAL = [
   ['privacy-policy', 'Privacy Policy', 'vr', 'Box By Box: Unbox It', 'Our general games policy, with the terms for Box By Box: Unbox It on Meta Horizon Store and Steam.'],
   ['privacy-policy-card-shop-rivals', 'Privacy Policy — Card Shop Rivals', 'vr', 'Card Shop Rivals', 'Policy for Card Shop Rivals on Meta Horizon Store and Steam.'],
   ['privacy-policy-appointment-app', 'Privacy Policy — Appointment App', 'vr', 'Appointment: Night Shift Escape', 'Policy for Appointment: Night Shift Escape on Meta Horizon Store and Steam.'],
+  ['privacy-policy-steam', 'Privacy Policy — Steam Games', 'steam', 'Steam Games', 'Applies to all PC and PC VR games published by Iconic Spark Studio on Steam.'],
   ['privacy-policy-android-games', 'Privacy Policy — Android Games', 'android', 'Android Games', 'Applies to all Android games published by Iconic Spark Studio on Google Play.'],
   ['privacy-policy-ios', 'Privacy Policy — iOS Games', 'ios', 'iOS Games', 'Applies to all iOS games and apps published by Iconic Spark Studio on the App Store.'],
 ];
 const LEGAL_GROUPS = [
-  ['vr', 'VR & PC', 'Meta Quest · Meta Horizon Store · Steam'],
+  ['vr', 'VR', 'Meta Quest · Meta Horizon Store · SteamVR'],
+  ['steam', 'Steam', 'Steam · PC & PC VR'],
   ['android', 'Android', 'Google Play'],
   ['ios', 'iOS', 'Apple App Store'],
+];
+// Steam policy: written from the wording of the per-game policies on the previous site (no Steam-wide policy existed there).
+const STEAM_POLICY = [
+  ['h', 'Privacy Policy for Iconic Spark Steam Games'],
+  ['p', 'Effective date: 28 November 2026'],
+  ['p', 'Iconic Spark Studio ("we", "us", "our") develops and publishes PC and PC VR games. This Privacy Policy applies to all games published by Iconic Spark Studio on Steam (each a "Game"). It explains what information may be collected when you play our Games, how it is used, and the choices you have. By downloading or playing a Game you agree to this Privacy Policy. If you do not agree, please do not use our Games.'],
+  ['h', 'Information We Collect'],
+  ['p', 'Our Games do not directly collect personal information from players. They do not ask for your name, email address, phone number, contacts, photos or precise location. Your settings and local save data are stored on your own computer.'],
+  ['h', 'Information Collected by Steam'],
+  ['p', 'Our Games are distributed through Steam and use Steam platform services such as your Steam account, achievements, cloud saves, friends and matchmaking. Steam is operated by Valve Corporation, which collects and processes account, purchase and usage data under its own privacy policy: https://store.steampowered.com/privacy_agreement/'],
+  ['h', 'Online Multiplayer'],
+  ['p', 'Some Games offer online multiplayer. When you play online, your Steam display name and your in-game actions are visible to the other players in your session, and gameplay data is passed through networking service providers for the sole purpose of running that session.'],
+  ['h', 'How We Use Information'],
+  ['p', 'Any data collected through platform services is used solely to provide the Game, improve the gameplay experience, fix bugs and analyse performance. We do not sell or share personal data with third parties.'],
+  ['h', 'Purchases'],
+  ['p', 'Games and any downloadable content are purchased through Steam. Payments are handled entirely by Valve. We do not receive or store your payment card details.'],
+  ['h', "Children's Privacy"],
+  ['p', 'Our Games are not directed at children under the age of 13. We do not knowingly collect personal information from children under 13.'],
+  ['h', 'Data Security'],
+  ['p', 'We implement appropriate technical and organisational measures to protect any information associated with your use of our Games.'],
+  ['h', 'Your Rights and Choices'],
+  ['p', 'Depending on where you live (for example under the GDPR or the CCPA/CPRA) you may have the right to access, correct, delete or restrict the use of your personal data, or to object to its processing. To make a request, contact us using the details below. For data held by Steam, you can also use the privacy tools in your Steam account.'],
+  ['h', 'Changes to This Policy'],
+  ['p', 'We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date. Continued use of a Game after changes constitutes acceptance of the updated policy.'],
+  ['h', 'Contact Us'],
+  ['p', 'Iconic Spark Studio, Peshawar, Pakistan'],
+  ['p', 'Email: azamkhan7722445@gmail.com'],
 ];
 // iOS policy: the Android Games policy adapted for Apple's platform (no iOS policy existed on the previous site).
 const IOS_POLICY = [
@@ -219,10 +277,10 @@ const stats = () => `<div class="stats reveal">${[['10', 'Live WebXR worlds, sel
 const pageHero = (title, sub, crumb, img = HERO_VIDEO) => `<section class="page-hero"><div class="hero-bg"><img src="${yt(img)}" data-yt="${img}" alt="" fetchpriority="high"></div><div class="container">
   <div class="crumbs"><a href="index.html">Home</a><i>/</i>${crumb}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></section>`;
 
-function layout({ file, title, desc = SITE.desc, body, cta = true }) {
+function layout({ file, title, desc = SITE.desc, body, cta = true, ld: pageLd = [] }) {
   const canon = `${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
   const full = file === 'index.html' ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
-  const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/assets/img/logo-full.png', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'] };
+  const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/assets/img/logo-full.png', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'], description: SITE.desc, areaServed: ['United States', 'Canada', 'Australia', 'United Kingdom', 'Gulf region'], knowsAbout: ['Game development outsourcing', 'Unity development', 'Unreal Engine development', 'VR development', 'AR development', 'WebXR', 'Digital twins', 'Spatial AI', '3D game art', 'Multiplayer networking'] };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -245,7 +303,7 @@ function layout({ file, title, desc = SITE.desc, body, cta = true }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-${file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
+${[...(file === 'index.html' ? [ld] : []), ...pageLd].map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -306,6 +364,14 @@ pages.push({ file: 'index.html', title: 'Home', body: `
     </div>
     <div class="mt">${stats()}</div>
   </div></section>
+
+<section class="sheet band"><div class="container">
+  <div class="split wide-left"><div class="reveal"><div class="sec-kicker">Outsourcing · Dedicated teams</div>
+    <h2 style="font-size:clamp(44px,6.6vw,104px)"><span>Hire your game team</span><br><span class="outline">In Pakistan</span></h2></div>
+  <div class="reveal"><p style="font-size:15px;font-weight:400">Have a project and need the people to build it? Outsource it to us, or add a dedicated Unity, Unreal, VR / AR or 3D art team to your own. White-label, under your NDA, with source files and full IP handed over.</p>
+    <ul class="checks" style="margin-bottom:30px"><li>Dedicated team or fixed-scope delivery</li><li>Already delivering for the US, Canada, Australia, UK and Gulf</li><li>Start with a short paid prototype sprint</li></ul>
+    <div class="hero-actions">${btn('outsourcing.html', 'Outsource to us', 'dark')}${btn('contact.html', 'Talk to us', 'ghost-dark')}</div></div></div>
+</div></section>
 
 <section class="sheet dark"><div class="container">
   ${head2('Our', 'Games', 'Shipped, live and playable', 'Original IP and client work across Quest, Steam and the browser. Hit play on any card to watch the trailer.')}
@@ -386,6 +452,49 @@ ${pageHero('What <span class="outline">We do</span>', 'Senior Unity, Unreal and 
   <div class="chips reveal">${STACK.map(s => `<span class="chip" style="cursor:default">${s}</span>`).join('')}</div>
 </div></section>` });
 
+pages.push({ file: 'outsourcing.html', title: 'Game Development Outsourcing in Pakistan — Hire a Dedicated Team',
+  desc: 'Outsource game development, VR / AR, WebXR and 3D art to Iconic Spark in Pakistan. Dedicated Unity and Unreal teams, white-label under your NDA, full IP transfer. Clients in the US, Canada, Australia, UK and Gulf.',
+  ld: [
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'Game development outsourcing and dedicated teams', serviceType: 'Game development outsourcing', description: 'Outsourced game development, VR / AR / MR, WebXR, multiplayer and 3D art production, and dedicated Unity and Unreal teams, delivered from Pakistan as fixed-scope projects, staff augmentation or white-label subcontracting.', provider: { '@type': 'Organization', name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phone, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' } }, areaServed: ['United States', 'Canada', 'Australia', 'United Kingdom', 'Gulf region', 'Worldwide'], url: SITE.url + '/outsourcing' },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: OUTSOURCE_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+${pageHero('Outsource to <span class="outline">Pakistan</span>', 'Game development outsourcing and dedicated teams. Hand us a project, or add senior Unity, Unreal, VR / AR and 3D art capacity to your own team without hiring in-house.', 'Outsourcing', 'RIiGl-CD5O4')}
+<section class="sheet"><div class="container">
+  <div class="split wide-left"><div class="reveal"><div class="sec-kicker">Game development outsourcing company</div>
+    <p class="lead"><strong>Iconic Spark is a game and immersive technology studio in Peshawar, Pakistan</strong> that international studios, agencies and product companies outsource to. <strong>We build under your brand, your NDA and your IP terms.</strong></p></div>
+  <div class="reveal"><p>We already work as a white-label, subcontract and co-development partner for clients in the United States, Canada, Australia, the United Kingdom and the Gulf. The same teams ship our own titles to the Meta Horizon Store, Steam and the open web, so the people you hire have taken products all the way to release.</p>
+    <div class="hero-actions">${btn('contact.html', 'Send your brief', 'dark')}${linkArrow('games.html', 'See shipped work')}</div></div></div>
+  <div class="mt">${stats()}</div>
+</div></section>
+
+<section class="sheet dark"><div class="container">
+  ${head2('Who you', 'Can hire', 'Roles and skills', 'Hire one specialist, a full cross-discipline team, or anything in between.')}
+  <div class="grid c3">${OUTSOURCE_ROLES.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="sheet"><div class="container">
+  ${head2('Ways to', 'Work with us', 'Engagement models')}
+  <div class="grid c4">${ENGAGE.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${i + 1}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  <div class="split mt"><div class="reveal"><div class="sec-kicker">What you get</div><p class="lead"><strong>Your project, your IP,</strong> reviewable from a browser at every stage.</p></div>
+  <ul class="checks reveal">${YOU_GET.map(x => `<li>${x}</li>`).join('')}</ul></div>
+</div></section>
+
+<section class="sheet alt"><div class="container">
+  ${head2('How it', 'Works', 'From first message to delivery')}
+  <div class="svc reveal">${OUTSOURCE_STEPS.map(([t, d], i) => `<div class="svc-row"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p><span></span></div>`).join('')}</div>
+</div></section>
+
+<section class="sheet"><div class="container">
+  ${head2('Trusted', 'Partner to', 'Companies we work with', 'References on request, subject to each client’s NDA.')}
+  ${clients()}
+</div></section>
+
+<section class="sheet alt"><div class="container">
+  ${head2('Questions', 'Answered', 'Outsourcing FAQ')}
+  <div class="faq reveal">${OUTSOURCE_FAQ.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div>
+</div></section>` });
+
 const vidFilters = [['all', 'All'], ['trailer', 'Trailers'], ['vr', 'VR'], ['webxr', 'WebXR'], ['education', 'Education'], ['art', 'Art & environments']];
 pages.push({ file: 'showreel.html', title: 'Showreel', desc: 'Trailers, VR captures, WebXR walkthroughs and environment art from Iconic Spark.', body: `
 ${pageHero('Show<span class="outline">reel</span>', 'Trailers, gameplay captures and art breakdowns. Click any video to play it here.', 'Showreel')}
@@ -454,7 +563,8 @@ ${pageHero('Asset <span class="outline">Shop</span>', 'Browse our selection of a
 const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const linkify = t => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,)]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 function legacyProse(slug) {
-  if (slug === 'privacy-policy-ios') return IOS_POLICY.map(([k, t]) => k === 'h' ? `<h3>${esc(t)}</h3>` : `<p>${linkify(t)}</p>`).join('\n');
+  const own = { 'privacy-policy-ios': IOS_POLICY, 'privacy-policy-steam': STEAM_POLICY }[slug];
+  if (own) return own.map(([k, t]) => k === 'h' ? `<h3>${esc(t)}</h3>` : `<p>${linkify(t)}</p>`).join('\n');
   const f = path.join(LEGACY, slug + '.html');
   if (!fs.existsSync(f)) return '<p>Policy text pending.</p>';
   const h = fs.readFileSync(f, 'utf8'); const m = h.slice(h.indexOf('role="main"'));
@@ -476,13 +586,13 @@ ${pageHero(label.replace('Privacy Policy', 'Privacy <span class="outline">Policy
 <section class="sheet"><div class="container"><div class="prose">${legacyProse(slug)}
 <h3>Other policies</h3><ul>${LEGAL.filter(l => l[0] !== slug).map(([s, l]) => `<li><a href="${s}.html">${l}</a></li>`).join('')}<li><a href="privacy.html">All privacy policies</a></li></ul></div></div></section>` });
 
-pages.push({ file: 'privacy.html', title: 'Privacy Policies', desc: 'Privacy policies for Iconic Spark VR, PC, Android and iOS games and apps.', cta: false, body: `
+pages.push({ file: 'privacy.html', title: 'Privacy Policies', desc: 'Privacy policies for Iconic Spark VR, Steam, Android and iOS games and apps.', cta: false, body: `
 ${pageHero('Privacy <span class="outline">Policies</span>', 'How our games and apps handle your information, by platform. Pick the policy for the game you are playing.', 'Privacy')}
 <section class="sheet"><div class="container">
   <div class="chips filters reveal">${LEGAL_GROUPS.map(([g, l]) => `<a class="chip" href="#${g}">${l}</a>`).join('')}</div>
   ${LEGAL_GROUPS.map(([g, l, where]) => `<div id="${g}" style="scroll-margin-top:110px;margin-bottom:90px">
     ${head2(l, 'Privacy', where)}
-    <div class="grid c3">${LEGAL.filter(x => x[2] === g).map(([slug, , , t, d]) => `<a class="tile reveal" href="${slug}.html" style="display:block"><div class="ico" style="font-size:18px">${g === 'vr' ? 'VR' : g === 'android' ? 'AND' : 'iOS'}</div><h3>${esc(t)}</h3><p>${d}</p><span class="link-arrow" style="margin-top:18px">Read policy ${ARROW}</span></a>`).join('')}</div></div>`).join('')}
+    <div class="grid c3">${LEGAL.filter(x => x[2] === g).map(([slug, , , t, d]) => `<a class="tile reveal" href="${slug}.html" style="display:block"><div class="ico" style="font-size:18px">${{ vr: 'VR', steam: 'PC', android: 'AND', ios: 'iOS' }[g]}</div><h3>${esc(t)}</h3><p>${d}</p><span class="link-arrow" style="margin-top:18px">Read policy ${ARROW}</span></a>`).join('')}</div></div>`).join('')}
   <div class="split reveal"><div><div class="sec-kicker">Questions</div><p class="lead"><strong>Something not covered here?</strong> Ask us and we will answer directly.</p></div>
   <div><p>For any privacy question or a data request about an Iconic Spark game or app, email <a href="mailto:${SITE.email}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.email}</a> or call <a href="tel:${SITE.phone}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.phoneLabel}</a>.</p>${btn('contact.html', 'Contact us', 'dark')}</div></div>
 </div></section>` });
@@ -496,7 +606,42 @@ fs.mkdirSync(path.join(OUT, 'assets', 'img'), { recursive: true });
 for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), layout(p));
 const indexable = pages.filter(p => p.file !== '404.html');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${SITE.url}/${p.file === 'index.html' ? '' : p.file.replace(/\.html$/, '')}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI assistants and AI search are welcome to read and cite this site\n${['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'].map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// llms.txt: a plain-language summary for AI assistants
+fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}
+
+> ${SITE.name} is a game development, game art and immersive technology studio in ${SITE.location}. It builds games and VR / AR / MR / WebXR experiences, and AI-operable digital twins for enterprise, and it works as an outsourcing and dedicated-team partner for international studios, agencies and product companies.
+
+## Facts
+- Location: ${SITE.location}
+- Founder & CEO: ${SITE.founder}
+- Clients served in: United States, Canada, Australia, United Kingdom, the Gulf
+- Contact: ${SITE.email} · ${SITE.phoneLabel} · ${SITE.url}/contact
+- Engines and tools: ${STACK.join(', ')}
+- Partners: ${CLIENTS.join(', ')}
+
+## Outsourcing and dedicated teams
+${SITE.name} takes outsourced work in four ways:
+${ENGAGE.map(([t, d]) => `- ${t}: ${d}`).join('\n')}
+
+Clients receive:
+${YOU_GET.map(x => `- ${x}`).join('\n')}
+
+Roles available: ${OUTSOURCE_ROLES.map(r => r[0]).join(', ')}.
+
+## Services
+${SERVICES.map(([t, d]) => `- ${t}: ${d}`).join('\n')}
+
+## Shipped work
+${GAMES.map(g => `- ${g.t} (${g.tags.join(', ')}): ${g.d}`).join('\n')}
+- Ten live, self-hosted WebXR worlds at ${SITE.worlds}: ${WORLDS.map(w => w[0]).join(', ')}
+
+## Frequently asked questions
+${OUTSOURCE_FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
+
+## Pages
+${[['', 'Home'], ['outsourcing', 'Outsourcing and dedicated teams'], ['services', 'Services'], ['games', 'Games and projects'], ['worlds', 'Live WebXR worlds'], ['showreel', 'Showreel'], ['about', 'About the studio'], ['contact', 'Contact'], ['privacy', 'Privacy policies']].map(([u, l]) => `- [${l}](${SITE.url}/${u})`).join('\n')}
+`);
 // Old Google Sites address /home -> /
 fs.writeFileSync(path.join(OUT, 'home.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${SITE.name}</title><link rel="canonical" href="${SITE.url}/"><meta http-equiv="refresh" content="0; url=./"><meta name="robots" content="noindex"></head><body><a href="./">Continue to ${SITE.name}</a></body></html>
 `);
