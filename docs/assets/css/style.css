@@ -498,3 +498,24 @@ html, body { overscroll-behavior-y: none; }
 .site-header::before, .footer-bottom { --stripe: linear-gradient(90deg, #EE1C25 0 33.33%, #FFC400 33.33% 66.66%, #2F5FE0 66.66%); }
 .site-header::before { background: var(--stripe); }
 .footer-bottom { border-image: var(--stripe) 1; }
+
+/* ---------- Page transition v2: thin red / yellow / blue stripes that fade in, rise, and fade out ---------- */
+.curtain { align-items: flex-start; }
+.curtain i, .curtain i:nth-child(1), .curtain i:nth-child(2), .curtain i:nth-child(3) {
+  position: relative; top: -30%; height: 160%; opacity: 0; transition: none;
+  background: linear-gradient(90deg, #EE1C25 0 33.34%, #FFC400 33.34% 66.67%, #2F5FE0 66.67%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+.is-leaving .curtain i { transform: none; animation: stripesRiseIn .52s cubic-bezier(.3, .6, .2, 1) both; }
+.is-entering .curtain i { animation: stripesRiseOut .8s cubic-bezier(.5, 0, .3, 1) both; }
+.is-leaving-up .curtain i { animation: stripesFallIn .52s cubic-bezier(.3, .6, .2, 1) both; }
+.is-entering-up .curtain i { animation: stripesFallOut .8s cubic-bezier(.5, 0, .3, 1) both; }
+.is-leaving .curtain i:nth-child(2), .is-entering .curtain i:nth-child(2), .is-leaving-up .curtain i:nth-child(2), .is-entering-up .curtain i:nth-child(2) { animation-delay: .05s; }
+.is-leaving .curtain i:nth-child(3), .is-entering .curtain i:nth-child(3) { animation-delay: .1s; }
+.is-leaving-up .curtain i:nth-child(3), .is-entering-up .curtain i:nth-child(3) { animation-delay: 0s; }
+.is-leaving-up .curtain i:nth-child(1), .is-entering-up .curtain i:nth-child(1) { animation-delay: .1s; }
+@keyframes stripesRiseIn { from { transform: translateY(45%); opacity: 0; } 60% { opacity: 1; } to { transform: translateY(0); opacity: 1; } }
+@keyframes stripesRiseOut { from { transform: translateY(0); opacity: 1; } 35% { opacity: 1; } to { transform: translateY(-45%); opacity: 0; } }
+@keyframes stripesFallIn { from { transform: translateY(-45%); opacity: 0; } 60% { opacity: 1; } to { transform: translateY(0); opacity: 1; } }
+@keyframes stripesFallOut { from { transform: translateY(0); opacity: 1; } 35% { opacity: 1; } to { transform: translateY(45%); opacity: 0; } }
