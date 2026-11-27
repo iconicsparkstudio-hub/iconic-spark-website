@@ -13,6 +13,8 @@ const SITE = {
   name: 'Iconic Spark',
   url: 'https://www.iconicsparkstudio.com',
   email: 'azamkhan7722445@gmail.com',
+  phone: '+923127722445',
+  phoneLabel: '+92 312 7722445',
   founder: 'Azam Ali',
   location: 'Peshawar, Pakistan',
   youtube: 'https://www.youtube.com/@iconicspark1264/videos',
@@ -25,7 +27,7 @@ const HERO_VIDEO = '8XZPEl67VzA'; // Game Trailer Showreel 2026
 
 const NAV = [
   ['index.html', 'Home'], ['games.html', 'Games'], ['worlds.html', 'WebXR Worlds'],
-  ['services.html', 'Services'], ['showreel.html', 'Showreel'], ['about.html', 'About'], ['contact.html', 'Contact'],
+  ['services.html', 'Services'], ['showreel.html', 'Showreel'], ['about.html', 'About'], ['privacy.html', 'Privacy'], ['contact.html', 'Contact'],
 ];
 
 const SERVICES = [
@@ -134,11 +136,49 @@ const VIDEOS = [
   ['uv-5pcw5I2Y', '3D Product Modelling & Animation Showcase', 'art'],
 ];
 
+// [slug, page title, group, card title, card description].  Groups: vr | android | ios
 const LEGAL = [
-  ['privacy-policy', 'Privacy Policy'],
-  ['privacy-policy-android-games', 'Privacy Policy — Android Games'],
-  ['privacy-policy-appointment-app', 'Privacy Policy — Appointment App'],
-  ['privacy-policy-card-shop-rivals', 'Privacy Policy — Card Shop Rivals'],
+  ['privacy-policy', 'Privacy Policy', 'vr', 'Box By Box: Unbox It', 'Our general games policy, with the terms for Box By Box: Unbox It on Meta Horizon Store and Steam.'],
+  ['privacy-policy-card-shop-rivals', 'Privacy Policy — Card Shop Rivals', 'vr', 'Card Shop Rivals', 'Policy for Card Shop Rivals on Meta Horizon Store and Steam.'],
+  ['privacy-policy-appointment-app', 'Privacy Policy — Appointment App', 'vr', 'Appointment: Night Shift Escape', 'Policy for Appointment: Night Shift Escape on Meta Horizon Store and Steam.'],
+  ['privacy-policy-android-games', 'Privacy Policy — Android Games', 'android', 'Android Games', 'Applies to all Android games published by Iconic Spark Studio on Google Play.'],
+  ['privacy-policy-ios', 'Privacy Policy — iOS Games', 'ios', 'iOS Games', 'Applies to all iOS games and apps published by Iconic Spark Studio on the App Store.'],
+];
+const LEGAL_GROUPS = [
+  ['vr', 'VR & PC', 'Meta Quest · Meta Horizon Store · Steam'],
+  ['android', 'Android', 'Google Play'],
+  ['ios', 'iOS', 'Apple App Store'],
+];
+// iOS policy: the Android Games policy adapted for Apple's platform (no iOS policy existed on the previous site).
+const IOS_POLICY = [
+  ['h', 'Privacy Policy for Iconic Spark iOS Games'],
+  ['p', 'Effective date: 28 November 2026'],
+  ['p', 'Iconic Spark Studio ("we", "us", "our") develops and publishes mobile games for iOS and iPadOS. This Privacy Policy applies to all iOS games and apps published by Iconic Spark Studio on the Apple App Store (each a "Game"). It explains what information may be collected when you play our Games, how it is used, and the choices you have. By downloading or playing a Game you agree to this Privacy Policy. If you do not agree, please do not use our Games.'],
+  ['h', 'Information We Collect'],
+  ['p', 'Our Games do not require you to create an account and do not ask for your name, email address, phone number, contacts, photos or precise location. We do not knowingly collect personal information directly from you. Your game progress, settings and preferences are stored locally on your device.'],
+  ['h', 'Information Collected by Third-Party Services'],
+  ['p', 'Our Games use third-party services that may automatically collect certain information, which is processed under their own privacy policies. Depending on the Game, this may include: the Apple Identifier for Advertisers (IDFA), only if you allow tracking, and similar device identifiers; device and app information such as device model, operating system version, language, screen size and app version; approximate location derived from your IP address (country or region level only); and gameplay, usage and crash information such as sessions, levels played and performance data.'],
+  ['h', 'Third-Party Services We Use'],
+  ['p', 'Google AdMob (advertising): https://policies.google.com/privacy and https://support.google.com/admob/answer/6128543'],
+  ['p', 'Google Analytics and GameAnalytics (analytics): https://policies.google.com/privacy and https://gameanalytics.com/privacy'],
+  ['p', 'Apple App Store and Apple In-App Purchase (app distribution and in-app purchases): https://www.apple.com/legal/privacy/'],
+  ['h', 'How We Use Information'],
+  ['p', 'We and our partners use the information described above to provide, maintain and improve our Games; to show advertisements; to measure how the Games are used and fix problems; to process and restore in-app purchases; and to comply with legal obligations. We do not sell your personal information.'],
+  ['h', 'Advertising and Tracking'],
+  ['p', "Our Games may show ads provided by Google AdMob and other advertising partners. These ads may be personalised or non-personalised. On iOS, a Game will ask for your permission through Apple's App Tracking Transparency prompt before your device's advertising identifier is used to track you across apps and websites owned by other companies. You can change this choice at any time in your device settings (Settings, Privacy & Security, Tracking). Where required by law, users in the European Economic Area, the United Kingdom and Switzerland will be asked for consent before personalised ads are shown."],
+  ['h', 'In-App Purchases'],
+  ['p', 'Some Games offer in-app purchases through the App Store. Payments are handled entirely by Apple. We do not receive or store your payment card details.'],
+  ['h', "Children's Privacy"],
+  ['p', 'Our Games are not directed to children under 13 (or the minimum age required in your country). We do not knowingly collect personal information from children. If you believe a child has provided personal information, please contact us and we will delete it.'],
+  ['h', 'Data Retention and Security'],
+  ['p', 'Game data stored on your device remains there until you delete the Game or clear its data. Data held by third-party services is kept according to their own policies. We take reasonable steps to protect information, but no method of electronic storage or transmission is completely secure.'],
+  ['h', 'Your Rights and Choices'],
+  ['p', 'Depending on where you live (for example under the GDPR or the CCPA/CPRA) you may have the right to access, correct, delete or restrict the use of your personal data, or to object to its processing. To make a request, contact us using the details below.'],
+  ['h', 'Changes to This Policy'],
+  ['p', 'We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date. Continued use of a Game after changes means you accept the updated policy.'],
+  ['h', 'Contact Us'],
+  ['p', 'Iconic Spark Studio, Peshawar, Pakistan'],
+  ['p', 'Email: azamkhan7722445@gmail.com'],
 ];
 
 /* --------------------------------------------------------------- helpers */
@@ -182,7 +222,7 @@ const pageHero = (title, sub, crumb, img = HERO_VIDEO) => `<section class="page-
 function layout({ file, title, desc = SITE.desc, body, cta = true }) {
   const canon = `${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
   const full = file === 'index.html' ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
-  const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, email: SITE.email, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'] };
+  const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/assets/img/logo-full.png', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'] };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -199,7 +239,8 @@ function layout({ file, title, desc = SITE.desc, body, cta = true }) {
 <meta property="og:image" content="${yt(HERO_VIDEO)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0f10">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -209,9 +250,9 @@ ${file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify(l
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="container bar">
-  <a class="brand" href="index.html" aria-label="${SITE.name} home">${SPARK}<span>Iconic <b>Spark</b></span></a>
+  <a class="brand" href="index.html" aria-label="${SITE.name} home"><img src="assets/img/logo-mark.png" alt=""><span>Iconic <b>Spark</b></span></a>
   <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  <nav class="nav" id="nav" aria-label="Primary"><ul>${NAV.map(([h, l]) => `<li><a href="${h}"${h === file ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
+  <nav class="nav" id="nav" aria-label="Primary"><ul>${NAV.map(([h, l]) => `<li><a href="${h}"${h === file || (h === 'privacy.html' && file.startsWith('privacy')) ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
   ${btn('contact.html', 'Start a project', 'sm header-cta')}
 </div></header>
 <main id="main">
@@ -221,17 +262,17 @@ ${cta ? `<section class="cta"><div class="container wrap reveal"><h2><span>Let�
 </main>
 <footer class="site-footer"><div class="container">
   <div class="footer-grid">
-    <div><a class="brand" href="index.html">${SPARK}<span>Iconic <b>Spark</b></span></a>
+    <div><a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt=""><span>Iconic <b>Spark</b></span></a>
       <p>${SITE.tagline}.<br>${SITE.location}. Delivering for clients in the United States, Canada, Australia, the United Kingdom and the Gulf.</p>
       <div class="socials"><a href="${SITE.youtube}" ${ext} aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12 31 31 0 001 16.800a3 3 0 002.1 2.1c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.800 31 31 0 00-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg></a>
       <a href="mailto:${SITE.email}" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg></a>
       <a href="${SITE.drive}" ${ext} aria-label="Builds and APK library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg></a></div></div>
     <div><h4>Studio</h4><ul>${NAV.slice(1).map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li><a href="shop.html">Shop</a></li></ul></div>
     <div><h4>Play</h4><ul><li><a href="${SITE.worlds}" ${ext}>Live WebXR platform</a></li><li><a href="games.html#published">Meta Horizon Store</a></li><li><a href="games.html#published">Steam</a></li><li><a href="games.html#mobile">App Store &amp; Google Play</a></li><li><a href="${SITE.drive}" ${ext}>Builds &amp; APK library</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>${SITE.founder}, Founder &amp; CEO</li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>${SITE.location}</li><li><a href="${SITE.youtube}" ${ext}>youtube.com/@iconicspark1264</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>${SITE.founder}, Founder &amp; CEO</li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li><a href="tel:${SITE.phone}">${SITE.phoneLabel}</a></li><li>${SITE.location}</li><li><a href="${SITE.youtube}" ${ext}>youtube.com/@iconicspark1264</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© <span id="year">2026</span> ${SITE.name}. All rights reserved.</span>
-    <ul>${LEGAL.map(([s, l]) => `<li><a href="${s}.html">${l.replace('Privacy Policy — ', 'Privacy: ')}</a></li>`).join('')}</ul></div>
+    <ul><li><a href="privacy.html">Privacy policies</a></li>${LEGAL_GROUPS.map(([g, l]) => `<li><a href="privacy.html#${g}">${l}</a></li>`).join('')}</ul></div>
 </div></footer>
 <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player"><div class="modal-box"><div class="modal-bar"><span class="modal-title"></span><button class="modal-close" type="button">Close ✕</button></div><div class="modal-frame"></div></div></div>
 <script src="assets/js/main.js" defer></script>
@@ -395,6 +436,7 @@ ${pageHero('Let’s <span class="outline">Talk</span>', 'Tell us about the proje
   <aside class="contact-card reveal"><h3>Direct line</h3><dl>
     <dt>Founder &amp; CEO</dt><dd>${SITE.founder}</dd>
     <dt>Email</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd>
+    <dt>Phone</dt><dd><a href="tel:${SITE.phone}">${SITE.phoneLabel}</a></dd>
     <dt>Studio</dt><dd>${SITE.location}</dd>
     <dt>Showreel</dt><dd><a href="${SITE.youtube}" ${ext}>youtube.com/@iconicspark1264</a></dd>
     <dt>Live WebXR platform</dt><dd><a href="${SITE.worlds}" ${ext}>worlds.saltysharks.io</a></dd>
@@ -410,7 +452,9 @@ ${pageHero('Asset <span class="outline">Shop</span>', 'Browse our selection of a
 
 // Legal pages: text is carried over verbatim from the previous site (./legacy/*.html)
 const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const linkify = t => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,)]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 function legacyProse(slug) {
+  if (slug === 'privacy-policy-ios') return IOS_POLICY.map(([k, t]) => k === 'h' ? `<h3>${esc(t)}</h3>` : `<p>${linkify(t)}</p>`).join('\n');
   const f = path.join(LEGACY, slug + '.html');
   if (!fs.existsSync(f)) return '<p>Policy text pending.</p>';
   const h = fs.readFileSync(f, 'utf8'); const m = h.slice(h.indexOf('role="main"'));
@@ -420,16 +464,28 @@ function legacyProse(slug) {
     if (!t || /^iconic spark game studio$/i.test(t) || /^privacy$/i.test(t)) continue;
     const li = x[1] === 'li';
     if (li && !inList) { out.push('<ul>'); inList = true; } if (!li && inList) { out.push('</ul>'); inList = false; }
-    const heading = x[1] !== 'p' && !li || (t.length < 90 && /^\d+\.\s/.test(t)) || /^privacy policy/i.test(t) && t.length < 80;
-    out.push(li ? `<li>${esc(t)}</li>` : heading ? `<h3>${esc(t)}</h3>` : `<p>${esc(t)}</p>`);
+    if (/^privacy policy - /i.test(t)) continue; // duplicate of the title line that follows
+    const heading = x[1] !== 'p' && !li || (t.length < 90 && /^\d+\.\s/.test(t)) || /^privacy policy/i.test(t) && t.length < 80 || (!li && t.length < 60 && !/[.:,@]/.test(t));
+    out.push(li ? `<li>${linkify(t)}</li>` : heading ? `<h3>${esc(t)}</h3>` : `<p>${linkify(t)}</p>`);
   }
   if (inList) out.push('</ul>');
   return out.join('\n');
 }
 for (const [slug, label] of LEGAL) pages.push({ file: slug + '.html', title: label, desc: label + ' for Iconic Spark games and apps.', cta: false, body: `
-${pageHero(label.replace('Privacy Policy', 'Privacy <span class="outline">Policy</span>').replace(' — ', '<br><span style="font-size:.45em">') + (label.includes('—') ? '</span>' : ''), '', 'Privacy')}
+${pageHero(label.replace('Privacy Policy', 'Privacy <span class="outline">Policy</span>').replace(' — ', '<br><span style="font-size:.45em">') + (label.includes('—') ? '</span>' : ''), '', '<a href="privacy.html">Privacy</a><i>/</i>' + label.replace('Privacy Policy — ', '').replace('Privacy Policy', 'General'))}
 <section class="sheet"><div class="container"><div class="prose">${legacyProse(slug)}
-<h3>Other policies</h3><ul>${LEGAL.filter(l => l[0] !== slug).map(([s, l]) => `<li><a href="${s}.html">${l}</a></li>`).join('')}</ul></div></div></section>` });
+<h3>Other policies</h3><ul>${LEGAL.filter(l => l[0] !== slug).map(([s, l]) => `<li><a href="${s}.html">${l}</a></li>`).join('')}<li><a href="privacy.html">All privacy policies</a></li></ul></div></div></section>` });
+
+pages.push({ file: 'privacy.html', title: 'Privacy Policies', desc: 'Privacy policies for Iconic Spark VR, PC, Android and iOS games and apps.', cta: false, body: `
+${pageHero('Privacy <span class="outline">Policies</span>', 'How our games and apps handle your information, by platform. Pick the policy for the game you are playing.', 'Privacy')}
+<section class="sheet"><div class="container">
+  <div class="chips filters reveal">${LEGAL_GROUPS.map(([g, l]) => `<a class="chip" href="#${g}">${l}</a>`).join('')}</div>
+  ${LEGAL_GROUPS.map(([g, l, where]) => `<div id="${g}" style="scroll-margin-top:110px;margin-bottom:90px">
+    ${head2(l, 'Privacy', where)}
+    <div class="grid c3">${LEGAL.filter(x => x[2] === g).map(([slug, , , t, d]) => `<a class="tile reveal" href="${slug}.html" style="display:block"><div class="ico" style="font-size:18px">${g === 'vr' ? 'VR' : g === 'android' ? 'AND' : 'iOS'}</div><h3>${esc(t)}</h3><p>${d}</p><span class="link-arrow" style="margin-top:18px">Read policy ${ARROW}</span></a>`).join('')}</div></div>`).join('')}
+  <div class="split reveal"><div><div class="sec-kicker">Questions</div><p class="lead"><strong>Something not covered here?</strong> Ask us and we will answer directly.</p></div>
+  <div><p>For any privacy question or a data request about an Iconic Spark game or app, email <a href="mailto:${SITE.email}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.email}</a> or call <a href="tel:${SITE.phone}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.phoneLabel}</a>.</p>${btn('contact.html', 'Contact us', 'dark')}</div></div>
+</div></section>` });
 
 pages.push({ file: '404.html', title: 'Page not found', cta: false, body: `
 <section class="hero"><div class="hero-bg"><img src="${yt(HERO_VIDEO)}" data-yt="${HERO_VIDEO}" alt=""></div><div class="container"><div class="eyebrow">Error 404</div>
@@ -438,7 +494,6 @@ pages.push({ file: '404.html', title: 'Page not found', cta: false, body: `
 /* ------------------------------------------------------------------ write */
 fs.mkdirSync(path.join(OUT, 'assets', 'img'), { recursive: true });
 for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), layout(p));
-fs.writeFileSync(path.join(OUT, 'assets', 'img', 'favicon.svg'), SPARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''));
 const indexable = pages.filter(p => p.file !== '404.html');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${SITE.url}/${p.file === 'index.html' ? '' : p.file.replace(/\.html$/, '')}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
