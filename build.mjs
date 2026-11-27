@@ -1,0 +1,449 @@
+// Iconic Spark static site generator.  Run:  node build.mjs
+// Edit the data blocks below (games, worlds, videos, clients…) and re-run; pages land in ./docs (the folder GitHub Pages serves)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(ROOT, 'docs'); // GitHub Pages serves the /docs folder
+const LEGACY = path.join(ROOT, 'legacy');
+
+/* ------------------------------------------------------------------ data */
+const SITE = {
+  name: 'Iconic Spark',
+  url: 'https://www.iconicsparkstudio.com',
+  email: 'azamkhan7722445@gmail.com',
+  founder: 'Azam Ali',
+  location: 'Peshawar, Pakistan',
+  youtube: 'https://www.youtube.com/@iconicspark1264/videos',
+  drive: 'https://drive.google.com/drive/folders/1Ho9sGQW-hNNtIN4OnQmkOO2Y_hpG7TIW?usp=sharing',
+  worlds: 'https://worlds.saltysharks.io/',
+  tagline: 'Game Development & Art · VR / AR / MR · Spatial AI',
+  desc: 'Iconic Spark is a game art and immersive technology studio building VR, AR, MR, WebXR, PC and mobile experiences, and AI-operable digital twins for enterprise.',
+};
+const HERO_VIDEO = '8XZPEl67VzA'; // Game Trailer Showreel 2026
+
+const NAV = [
+  ['index.html', 'Home'], ['games.html', 'Games'], ['worlds.html', 'WebXR Worlds'],
+  ['services.html', 'Services'], ['showreel.html', 'Showreel'], ['about.html', 'About'], ['contact.html', 'Contact'],
+];
+
+const SERVICES = [
+  ['Digital Twins', 'Photoreal, animated 4D reconstructions of real environments, machinery and spaces, built to be driven and queried by AI agents.'],
+  ['Physical AI & Spatial AI', 'AI-operable simulation layers over captured reality for training, inspection, planning and operations.'],
+  ['Enterprise VR Training', 'Procedural, assessed, multi-user training simulations for industry, healthcare and education.'],
+  ['WebXR Platforms', 'Browser-native multiplayer worlds that run on headset, desktop and mobile with no install.'],
+  ['Multiplayer & Networking', 'Real-time synchronised sessions, voice, avatars and persistence.'],
+  ['3D Content Production', 'Environment art, hard-surface and organic modelling, PBR texturing, shaders, VFX and optimisation for mobile-class hardware.'],
+  ['3D Games & Apps', 'VR, AR, MR, mobile, console, PC, WebXR and cross-platform titles, from prototype to store release.'],
+];
+const TICKER = ['Game Development', 'VR / AR / MR', 'Digital Twins', 'Spatial AI', 'WebXR', 'Game Art', 'Multiplayer'];
+const STACK = ['Unity (URP / HDRP)', 'Unreal Engine', 'C#', 'WebXR SDK', 'Photon Fusion & PUN2', 'Blender', 'Quixel Mixer',
+  'Meta Quest SDK', 'Horizon Store publishing', 'Steam / SteamVR', 'WebGL', 'Self-managed VPS deployment', 'Android & iOS'];
+const CLIENTS = ['Ozi', 'Salty Sharks', 'Aptech', 'Brain Fists', 'Genesis Plaza', 'UVRSE™', 'GeniusXR'];
+const ENGAGE = [
+  ['Fixed-Scope Delivery', 'Defined milestones, agreed deliverables, fixed price. Best for a single experience or module.'],
+  ['Dedicated Team', 'A ring-fenced Unity, Unreal or 3D art team working inside your pipeline and sprint cadence.'],
+  ['White-Label Subcontracting', 'We deliver under your brand, with your NDA and IP terms. We already do this for agencies in the US, Canada, Australia and the UK.'],
+  ['Prototype Sprint', 'A short paid proof-of-concept so you can validate the concept and our quality before committing to full production.'],
+];
+const YOU_GET = [
+  'Source project files and full IP transfer on completion.',
+  'Private staging builds on our VPS throughout development, so you can review at any time from a browser.',
+  'Store submission and compliance handling for Meta Horizon Store, Steam, App Store and Google Play.',
+  'Post-launch maintenance, versioning and platform-SDK updates.',
+];
+
+// img: {yt:'id'} | {steam:'appid'} | null.   cat: published | originals | webxr | education
+const GAMES = [
+  { t: 'Box By Box – Unbox It (BBX)', cat: 'published originals', tags: ['Meta Horizon Store', 'Quest'], d: 'Photoreal room-organising simulation. Original IP.', img: { yt: 'dwPZFLN05uU' }, video: 'dwPZFLN05uU', links: [['Meta Store', 'https://www.meta.com/experiences/box-by-box-unbox-it-bbx/1320757784447895/']], badge: 'Live' },
+  { t: 'Pharaoh’s Vault Escape Room', cat: 'published webxr', tags: ['Meta Horizon Store', 'Quest', 'Web'], d: 'Egyptian tomb escape room with physics puzzle systems. Also playable in the browser with no headset or install.', img: { yt: 'EdbD8A8sHjg' }, video: 'EdbD8A8sHjg', links: [['Meta Store', 'https://www.meta.com/experiences/pharaohs-vault-escape-room/1129026526966891/'], ['Play in browser', 'https://saltysharks.itch.io/pharaohs-vault-escape-room']], badge: 'Live' },
+  { t: 'Mindful Moments', cat: 'published', tags: ['Meta Horizon Store', 'Quest'], d: 'Guided mindfulness and relaxation in immersive VR.', img: { yt: 'emMccWc1HO4' }, links: [['Meta Store', 'https://www.meta.com/experiences/mindful-moments/24210209858630331/']], badge: 'Live' },
+  { t: 'Soccer VR Football', cat: 'published', tags: ['Steam', 'PC VR'], d: 'VR football training and skills simulation.', img: { steam: '1546140' }, links: [['Steam', 'https://store.steampowered.com/app/1546140/Soccer_VR_Football/']], badge: 'Live' },
+  { t: 'Fire On Fight', cat: 'published', tags: ['Steam', 'PC'], d: 'Real-time online multiplayer shooter.', img: { steam: '1092050' }, links: [['Steam', 'https://store.steampowered.com/app/1092050/Fire_On_Fight__Online_Multiplayer_Shooter/']], badge: 'Live' },
+  { t: 'Valor', cat: 'published', tags: ['Steam', 'PC'], d: 'PC title delivered with a partner studio team.', img: { steam: '1694310' }, links: [['Steam', 'https://store.steampowered.com/app/1694310/Valor/']], badge: 'Live' },
+  { t: 'Card Shop Rivals', cat: 'originals', tags: ['Quest', 'Steam', 'Multiplayer VR'], d: 'Multiplayer VR card shop simulator.', img: { yt: 'Ws9kPkVByIk' }, video: 'Ws9kPkVByIk', links: [], badge: 'Original IP' },
+  { t: 'Appointment', cat: 'originals', tags: ['Steam PC / VR', 'Quest', 'Horror'], d: 'First-person survival horror game.', img: { yt: 'rINUsgDeqqc' }, video: 'rINUsgDeqqc', links: [], badge: 'Original IP' },
+  { t: 'MedVR', cat: 'originals education', tags: ['Meta Quest', 'Training', 'AI'], d: 'Medical training simulator for Meta Quest, with AI-assisted guidance.', img: { yt: 'FVd3r8XrWJs' }, video: 'FVd3r8XrWJs', links: [], badge: 'Training' },
+  { t: 'WebXR Football Mindset Experience', cat: 'webxr education', tags: ['WebVR', 'Desktop', 'Multiplayer'], d: 'Cross-platform WebVR and desktop multiplayer sports-psychology experience. This build was picked up by Australian national news coverage.', img: { yt: 'gzjs31G0H6Q' }, video: 'gzjs31G0H6Q', links: [['Play in browser', 'https://saltysharks.itch.io/football-mindset-experience']], badge: 'In the news' },
+  { t: 'Archimedes', cat: 'webxr education', tags: ['WebXR', 'Physics', 'Learning'], d: 'Interactive physics and engineering learning experience in the browser.', img: { yt: 'vRUVZNNoI-M' }, video: 'vRUVZNNoI-M', links: [['Play in browser', 'https://saltysharks.itch.io/archimedes']], badge: 'Playable' },
+  { t: 'Body Quest', cat: 'education', tags: ['Google Play', 'Anatomy'], d: 'Anatomy learning game on Google Play.', img: { yt: 'cGbS_DRf4Kw' }, video: 'cGbS_DRf4Kw', links: [['Google Play', 'https://play.google.com/store/apps/details?id=com.didactoons.bodyquest.free&hl=en-US']], badge: 'Education' },
+];
+const FEATURED = ['Box By Box – Unbox It (BBX)', 'Card Shop Rivals', 'Appointment', 'Pharaoh’s Vault Escape Room', 'WebXR Football Mindset Experience', 'MedVR'];
+
+const WORLDS = [
+  ['Great White Dive Adventure', 'v1.1', 'great-white-dive-adventure', null],
+  ['Manta Ray Shoals', 'v2.2', 'manta-ray-shoals', 'jw8XiSy-nPc'],
+  ['Platypus Virtual World', 'v1.0', 'platypus-virtual-world', null],
+  ['Pyramids of Giza', 'v2.3', 'pyramids-of-giza', null],
+  ['Respiratory System', 'v1.1', 'respiratory-system', 'NoglDhAkAYg'],
+  ['Rocks & Soil', 'v2.3', 'rocks-soil', null],
+  ['Skeleton System', 'v2.1', 'skeleton-system', 'EsTN-Zk-oVM'],
+  ['Turtle Beach', 'v1.2', 'turtle-beach', 'FH-aWOnlGak'],
+  ['Whale Shark Station', 'v1.0', 'whale-shark-station', 'jeFByoiNYZI'],
+  ['Oceans Aquarium', 'v2.1', 'oceans-aquarium', 'PDhEwPwRyiY'],
+];
+
+const METAVERSE = [
+  ['Metadams', 'Metaverse platform', 'metadams.io', 'https://metadams.io/'],
+  ['Dorac', 'Real-time multiplayer platform', 'dorac.app', 'https://dorac.app/'],
+  ['Salty Sharks', 'Aquatic WebXR multiplayer metaverse', 'saltysharks.io', 'https://saltysharks.io/'],
+  ['Beachverse', 'Persistent social world, in development', 'simmer.io', 'https://simmer.io/@RockPaperSciss/beachverse'],
+  ['Proper Six', 'Play-to-earn', 'propersix.casino', 'https://propersix.casino/'],
+  ['Cheddar Block', 'Play-to-earn', 'cheddarblock.games', 'https://www.cheddarblock.games/'],
+];
+const MOBILE = [
+  ['Baby Unicorn: Simulator Games', 'iOS simulation title', 'App Store', 'https://apps.apple.com/us/app/baby-unicorn-simulator-games/id1513865126'],
+  ['LFG PVP Battleground Shooting', 'Real-time multiplayer shooter', 'Google Play', 'https://play.google.com/store/apps/details?id=com.free.online.battleground.lets.boom.fire.tps.multiplayer.shooter'],
+  ['Publisher Catalogue', 'Titles shipped for publishing partners', 'Google Play', 'https://play.google.com/store/apps/dev?id=9133974485850383965'],
+  ['1der Sports', 'Sports titles', 'Google Play', 'https://play.google.com/store/apps/developer?id=1der+Sports'],
+  ['Mobilaxy Multiplayer Catalogue', 'Multiplayer mobile games', 'Google Play', 'https://play.google.com/store/apps/dev?id=8040906616015301129'],
+];
+
+// cat: trailer | vr | education | art | webxr
+const VIDEOS = [
+  ['8XZPEl67VzA', 'Game Trailer Showreel 2026', 'trailer'],
+  ['Ws9kPkVByIk', 'Card Shop Rivals — Official Trailer', 'trailer vr'],
+  ['rINUsgDeqqc', 'Appointment — Official Trailer', 'trailer'],
+  ['dwPZFLN05uU', 'Box By Box: Unbox It — VR Reveal Trailer', 'trailer vr'],
+  ['EdbD8A8sHjg', 'Pharaoh’s Vault Escape Room — Official Trailer', 'trailer vr'],
+  ['gzjs31G0H6Q', 'Brains, Boots & Beyond VR — Featured on 7NEWS', 'vr webxr'],
+  ['FVd3r8XrWJs', 'MedVR — Medical Training with VR & AI', 'vr education'],
+  ['JRZLgO5SqbA', 'Expanding MedVR — Transforming Medical Training', 'vr education'],
+  ['RIiGl-CD5O4', 'Robot & Drone Assembly — Multiplayer VR Simulator', 'vr education'],
+  ['vRUVZNNoI-M', 'Archimedes — WebXR Virtual World', 'webxr education'],
+  ['285magKsAJE', 'SaltySharks Metaverse — VR Education & Marine Conservation', 'webxr education'],
+  ['z5PFeacDYHg', 'MMO World Showcase — Top-Zoe Map 2', 'art'],
+  ['z2SncAz9c3o', 'VR Jungle Life Exploration with AI-Driven Animals', 'vr'],
+  ['oiFKSYlarTg', 'VR Solar System Exploration Experience', 'vr education'],
+  ['YGs4bs52jSY', 'Marine Life Exploration & Underwater Swimming VR', 'vr'],
+  ['emMccWc1HO4', 'Immersive VR Relaxation App for Meta Quest', 'vr'],
+  ['NoglDhAkAYg', 'Respiratory System Learning — Mobile, PC & VR', 'webxr education'],
+  ['EsTN-Zk-oVM', 'Human Skeleton Learning System — Mobile, PC & VR', 'webxr education'],
+  ['jeFByoiNYZI', 'Whale Shark Station VR', 'webxr education'],
+  ['FH-aWOnlGak', 'Turtle Beach Exhibit', 'webxr education'],
+  ['PDhEwPwRyiY', 'Oceans of the World Aquarium', 'webxr education'],
+  ['jw8XiSy-nPc', 'Manta Ray Shoal Exhibit', 'webxr education'],
+  ['kTJUGALDPTA', 'Atlantis Sub Racer VR', 'vr'],
+  ['NfTfxjyNr9A', 'Full Horror Game Development for Mobile', 'trailer'],
+  ['iLpS_o_MeBE', 'Character Creation Portfolio', 'art'],
+  ['zvx9KYJ7S-g', 'Low Poly Unity 3D Environment Design', 'art'],
+  ['ZCaox36d2z0', 'Stylized Golf Course Environment', 'art'],
+  ['Ntjmm26S_rA', 'Stylized Racing Game Environment', 'art'],
+  ['YkqDnrkQTnQ', 'Stylized Environments for Mobile Games', 'art'],
+  ['uv-5pcw5I2Y', '3D Product Modelling & Animation Showcase', 'art'],
+];
+
+const LEGAL = [
+  ['privacy-policy', 'Privacy Policy'],
+  ['privacy-policy-android-games', 'Privacy Policy — Android Games'],
+  ['privacy-policy-appointment-app', 'Privacy Policy — Appointment App'],
+  ['privacy-policy-card-shop-rivals', 'Privacy Policy — Card Shop Rivals'],
+];
+
+/* --------------------------------------------------------------- helpers */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const yt = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1.5 10.5l9-9M3.5 1.5h7v7"/></svg>';
+const PLAY = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"/></svg>';
+const SPARK = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2DF4A1"/><path d="M22.6 5.5L10 22.4h8.2l-1.6 12.1L29.9 17h-8.6z" fill="#06281a"/></svg>';
+const STAR = '<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0l4.2 15.8L40 20l-15.8 4.2L20 40l-4.2-15.8L0 20l15.8-4.2z"/></svg>';
+const ext = 'target="_blank" rel="noopener"';
+const btn = (href, label, cls = '', extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${label} ${ARROW}</a>`;
+const linkArrow = (href, label, extra = '') => `<a class="link-arrow" href="${href}" ${extra}>${label} ${ARROW}</a>`;
+const head2 = (a, b, kicker = '', p = '') => `<div class="sec-head reveal"><div>${kicker ? `<div class="sec-kicker">${kicker}</div>` : ''}<h2><span>${a}</span><span class="outline">${b}</span></h2></div>${p ? `<p>${p}</p>` : ''}</div>`;
+
+function thumb(img, title, video, badge, live) {
+  const src = img?.yt ? yt(img.yt) : img?.steam ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${img.steam}/header.jpg` : '';
+  const inner = `<span class="ph" aria-hidden="true">${esc(title)}</span>` +
+    (src ? `<img src="${src}" ${img.yt ? `data-yt="${img.yt}"` : ''} alt="${esc(title)}" loading="lazy" decoding="async">` : '') +
+    (badge ? `<span class="badge${live ? ' live' : ''}">${badge}</span>` : '') +
+    (video ? `<span class="play"><i>${PLAY}</i></span>` : '');
+  return video
+    ? `<button class="thumb" type="button" data-video="${video}" data-title="${esc(title)}" aria-label="Play video: ${esc(title)}">${inner}</button>`
+    : `<div class="thumb">${inner}</div>`;
+}
+const gameCard = g => `<article class="card reveal" data-cat="${g.cat}">${thumb(g.img, g.t, g.video, g.badge, g.badge === 'Live')}
+  <div class="card-body"><div class="tags">${g.tags.map(t => `<span>${t}</span>`).join('')}</div><h3>${esc(g.t)}</h3><p>${g.d}</p>
+  <div class="card-links">${g.links.map(([l, u]) => linkArrow(u, l, ext)).join('')}${g.video ? linkArrow(`https://www.youtube.com/watch?v=${g.video}`, 'Watch trailer', `data-video="${g.video}" data-title="${esc(g.t)}"`) : ''}</div></div></article>`;
+const worldCard = ([name, ver, slug, vid]) => `<article class="card reveal">${thumb(vid ? { yt: vid } : null, name, null, 'Live', true)}
+  <div class="card-body"><div class="tags"><span>Build ${ver}</span><span>WebXR</span><span>No install</span></div><h3>${esc(name)}</h3>
+  <div class="card-links">${linkArrow(`https://worlds.saltysharks.io/${slug}/`, 'Launch world', ext)}${vid ? linkArrow(`https://www.youtube.com/watch?v=${vid}`, 'Watch', `data-video="${vid}" data-title="${esc(name)}"`) : ''}</div></div></article>`;
+const videoCard = ([id, title, cat]) => `<article class="card reveal" data-cat="${cat}">${thumb({ yt: id }, title, id)}
+  <div class="card-body"><h3>${esc(title)}</h3></div></article>`;
+const rows = list => `<div class="rows reveal">${list.map(([t, d, where, u]) => `<a href="${u}" ${ext}><h3>${esc(t)}</h3><span>${d}</span><em>${where} ${ARROW}</em></a>`).join('')}</div>`;
+const marquee = () => { const one = TICKER.map(t => `<span class="marquee-item">${t} ${STAR}</span>`).join(''); return `<div class="marquee" aria-hidden="true"><div class="marquee-track">${one}${one}${one}${one}</div></div>`; };
+const svcList = () => `<div class="svc reveal">${SERVICES.map(([t, d], i) => `<a class="svc-row" href="services.html#s${i + 1}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p>${ARROW}</a>`).join('')}</div>`;
+const clients = () => `<ul class="clients reveal">${CLIENTS.map(c => `<li>${c}</li>`).join('')}<li><a href="contact.html" style="color:inherit">You?</a></li></ul>`;
+const stats = () => `<div class="stats reveal">${[['10', 'Live WebXR worlds, self-hosted'], ['6', 'Titles on Meta Horizon Store & Steam'], ['7', 'Partner studios & platforms'], ['5', 'Regions served: US, CA, AU, UK, Gulf']].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const pageHero = (title, sub, crumb, img = HERO_VIDEO) => `<section class="page-hero"><div class="hero-bg"><img src="${yt(img)}" data-yt="${img}" alt="" fetchpriority="high"></div><div class="container">
+  <div class="crumbs"><a href="index.html">Home</a><i>/</i>${crumb}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></section>`;
+
+function layout({ file, title, desc = SITE.desc, body, cta = true }) {
+  const canon = `${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
+  const full = file === 'index.html' ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
+  const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, email: SITE.email, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'] };
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${canon}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE.name}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="${yt(HERO_VIDEO)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f10">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+${file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container bar">
+  <a class="brand" href="index.html" aria-label="${SITE.name} home">${SPARK}<span>Iconic <b>Spark</b></span></a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav" aria-label="Primary"><ul>${NAV.map(([h, l]) => `<li><a href="${h}"${h === file ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
+  ${btn('contact.html', 'Start a project', 'sm header-cta')}
+</div></header>
+<main id="main">
+${body}
+${cta ? `<section class="cta"><div class="container wrap reveal"><h2><span>Let’s build</span><br><span class="outline">Together</span></h2>
+  <div><p>Tell us what you are making. We reply with a scoped plan, a team and a timeline, and a prototype sprint if you want to test us first.</p>${btn('contact.html', 'Start a project', 'dark')}</div></div></section>` : ''}
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><a class="brand" href="index.html">${SPARK}<span>Iconic <b>Spark</b></span></a>
+      <p>${SITE.tagline}.<br>${SITE.location}. Delivering for clients in the United States, Canada, Australia, the United Kingdom and the Gulf.</p>
+      <div class="socials"><a href="${SITE.youtube}" ${ext} aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12 31 31 0 001 16.800a3 3 0 002.1 2.1c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.800 31 31 0 00-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg></a>
+      <a href="mailto:${SITE.email}" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg></a>
+      <a href="${SITE.drive}" ${ext} aria-label="Builds and APK library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg></a></div></div>
+    <div><h4>Studio</h4><ul>${NAV.slice(1).map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li><a href="shop.html">Shop</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="${SITE.worlds}" ${ext}>Live WebXR platform</a></li><li><a href="games.html#published">Meta Horizon Store</a></li><li><a href="games.html#published">Steam</a></li><li><a href="games.html#mobile">App Store &amp; Google Play</a></li><li><a href="${SITE.drive}" ${ext}>Builds &amp; APK library</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>${SITE.founder}, Founder &amp; CEO</li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>${SITE.location}</li><li><a href="${SITE.youtube}" ${ext}>youtube.com/@iconicspark1264</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year">2026</span> ${SITE.name}. All rights reserved.</span>
+    <ul>${LEGAL.map(([s, l]) => `<li><a href="${s}.html">${l.replace('Privacy Policy — ', 'Privacy: ')}</a></li>`).join('')}</ul></div>
+</div></footer>
+<div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player"><div class="modal-box"><div class="modal-bar"><span class="modal-title"></span><button class="modal-close" type="button">Close ✕</button></div><div class="modal-frame"></div></div></div>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
+`;
+}
+
+/* ----------------------------------------------------------------- pages */
+const pages = [];
+const byTitle = t => GAMES.find(g => g.t === t);
+
+pages.push({ file: 'index.html', title: 'Home', body: `
+<section class="hero"><div class="hero-bg"><img src="${yt(HERO_VIDEO)}" data-yt="${HERO_VIDEO}" alt="" fetchpriority="high"></div>
+  <div class="container">
+    <div class="eyebrow">${SITE.tagline}</div>
+    <h1 class="display"><span class="row">We build</span><span class="row"><span class="pill-img"><img src="${yt('dwPZFLN05uU')}" data-yt="dwPZFLN05uU" alt=""></span><span class="outline">Worlds</span></span></h1>
+    <p class="hero-sub">Games, VR / AR / MR and WebXR experiences, and the AI layer on captured reality: photoreal, animated 4D, AI-operable digital twins for enterprise.</p>
+    <div class="hero-actions">${btn('games.html', 'Our projects')}<button class="btn ghost" type="button" data-video="${HERO_VIDEO}" data-title="Game Trailer Showreel 2026">Watch showreel ${PLAY}</button></div>
+    <div class="hero-meta"><span>Meta Horizon Store</span><span>Steam</span><span>WebXR</span><span>App Store</span><span>Google Play</span></div>
+  </div></section>
+
+<section class="sheet flush-top">${marquee()}
+  <div class="container" style="padding-top:100px">
+    <div class="split wide-left">
+      <div class="reveal"><div class="sec-kicker">Who we are</div>
+        <p class="lead"><strong>Iconic Spark is a game art and immersive technology studio.</strong> Developers, 3D and 2D artists, technical artists and designers building <strong>real-time interactive experiences</strong> across VR, AR, MR, WebXR, PC and mobile.</p></div>
+      <div class="reveal"><p>We work two ways: as a direct product studio shipping our own titles to the Meta Horizon Store, Steam and the open web, and as an embedded subcontract partner for international studios and agencies that need senior Unity, Unreal and spatial-computing capacity without hiring in-house.</p>
+        <p>Everything in our portfolio is shipped, live and playable. Our WebXR platform runs on our own virtual private servers, so clients get dedicated infrastructure, private staging environments and full control over data residency.</p>
+        ${linkArrow('about.html', 'More about the studio')}</div>
+    </div>
+    <div class="mt">${stats()}</div>
+  </div></section>
+
+<section class="sheet dark"><div class="container">
+  ${head2('Our', 'Games', 'Shipped, live and playable', 'Original IP and client work across Quest, Steam and the browser. Hit play on any card to watch the trailer.')}
+  <div class="grid c3">${FEATURED.map(t => gameCard(byTitle(t))).join('')}</div>
+  <div class="center mt">${btn('games.html', 'View all projects')}</div>
+</div></section>
+
+<section class="sheet"><div class="container">
+  ${head2('What', 'We do', 'Capabilities', 'From captured reality to store submission: one studio for engineering, art and live operations.')}
+  ${svcList()}
+</div></section>
+
+<section class="sheet alt"><div class="container">
+  ${head2('Live', 'WebXR Worlds', 'Self-hosted platform', 'Ten browser-native 3D worlds on our own servers. Desktop, mobile and VR headsets, with no download.')}
+  <div class="grid c4">${[WORLDS[8], WORLDS[7], WORLDS[9], WORLDS[1]].map(worldCard).join('')}</div>
+  <div class="center mt">${btn('worlds.html', 'All ten worlds', 'dark')}</div>
+</div></section>
+
+<section class="sheet"><div class="container">
+  ${head2('Working', 'With', 'Partners', 'White-label, subcontract and co-development partner to studios, agencies and platforms. References on request, subject to each client’s NDA.')}
+  ${clients()}
+</div></section>` });
+
+const gameFilters = [['all', 'All'], ['published', 'Published'], ['originals', 'Original IP'], ['webxr', 'Browser / WebXR'], ['education', 'Education & training']];
+pages.push({ file: 'games.html', title: 'Games & Projects', desc: 'Published titles on Meta Horizon Store and Steam, browser-playable WebXR releases, education and simulation work, metaverse platforms and mobile games by Iconic Spark.', body: `
+${pageHero('Games <span class="outline">&amp; Projects</span>', 'Shipped and live on commercial storefronts, playable in the browser, or in active development as our own IP.', 'Games', 'Ws9kPkVByIk')}
+<section class="sheet" id="published"><div class="container">
+  ${head2('Our', 'Portfolio', 'Titles')}
+  <div class="chips filters" data-filter-group="#game-grid" role="group" aria-label="Filter projects">${gameFilters.map(([k, l], i) => `<button class="chip${i ? '' : ' is-on'}" type="button" data-filter="${k}" aria-pressed="${i ? 'false' : 'true'}">${l}</button>`).join('')}</div>
+  <div class="grid c3" id="game-grid">${GAMES.map(gameCard).join('')}</div>
+</div></section>
+<section class="sheet dark" id="metaverse"><div class="container">
+  ${head2('Metaverse', '&amp; Web3', 'Persistent worlds', 'We build and support large persistent social platforms: avatars, land, economies, streaming content and cross-platform clients.')}
+  ${rows(METAVERSE)}
+</div></section>
+<section class="sheet" id="mobile"><div class="container">
+  ${head2('Mobile', 'Portfolio', 'iOS & Android', 'Live titles across iOS and Android, including sports, simulation and real-time multiplayer shooters shipped for publishing partners.')}
+  ${rows(MOBILE)}
+</div></section>
+<section class="sheet alt"><div class="container">
+  <div class="split"><div class="reveal"><div class="sec-kicker">Education & simulation</div><p class="lead"><strong>Learning experiences for schools, publishers and training providers.</strong> Anatomy, earth science, physics and sports performance, delivered as guided, assessable interactive modules.</p></div>
+  <div class="reveal"><p>See the anatomy and earth-science worlds on our WebXR platform: Respiratory System, Skeleton System, Rocks &amp; Soil and Pyramids of Giza.</p><div class="hero-actions">${btn('worlds.html', 'Explore the worlds', 'dark')}<button class="btn" type="button" data-video="cGbS_DRf4Kw" data-title="Educational demo reel">Educational reel ${PLAY}</button></div></div></div>
+</div></section>` });
+
+pages.push({ file: 'worlds.html', title: 'Live WebXR Worlds', desc: 'Ten browser-native 3D worlds self-hosted by Iconic Spark. Run on desktop, mobile and VR headsets with no download.', body: `
+${pageHero('Live <span class="outline">WebXR Worlds</span>', 'A production platform of ten browser-native 3D worlds running on our own virtual private servers. Each world runs in-browser on desktop, mobile and VR headsets with no download, and is versioned and maintained as a live product.', 'WebXR Worlds', 'jeFByoiNYZI')}
+<section class="sheet"><div class="container">
+  ${head2('Launch', 'A world', 'worlds.saltysharks.io', 'Opens in a new tab. Put on a headset or just use your browser.')}
+  <div class="grid c3">${WORLDS.map(worldCard).join('')}</div>
+</div></section>
+<section class="sheet dark"><div class="container">
+  <div class="split"><div class="reveal"><div class="sec-kicker">Infrastructure</div><p class="lead"><strong>Hosted, versioned and maintained by Iconic Spark</strong> on dedicated VPS infrastructure.</p></div>
+  <div class="reveal"><ul class="checks"><li>Build pipeline and release management</li><li>CDN delivery and uptime monitoring</li><li>Private staging environments for client review</li><li>Full control over data residency</li><li>Headset, desktop and mobile from one build</li></ul>
+  <div class="mt-s">${btn(SITE.worlds, 'Open the platform', '', ext)}</div></div></div>
+</div></section>` });
+
+pages.push({ file: 'services.html', title: 'Services', desc: 'Digital twins, Physical AI and Spatial AI, enterprise VR training, WebXR platforms, multiplayer networking, 3D content production and game development by Iconic Spark.', body: `
+${pageHero('What <span class="outline">We do</span>', 'Senior Unity, Unreal and spatial-computing capacity, from a single prototype to a full embedded team.', 'Services', 'FVd3r8XrWJs')}
+<section class="sheet"><div class="container">
+  ${head2('Our', 'Services', 'Capabilities')}
+  <div class="grid c3">${SERVICES.map(([t, d], i) => `<div class="tile reveal" id="s${i + 1}"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
+    <div class="tile reveal" style="background:var(--primary);border-color:var(--primary)"><div class="ico" style="background:var(--primary-ink);color:var(--primary)">?</div><h3>Something else</h3><p style="color:var(--primary-ink)">If it is real-time and interactive, we have probably built something close to it.</p>${linkArrow('contact.html', 'Ask us')}</div></div>
+</div></section>
+<section class="sheet dark"><div class="container">
+  ${head2('The AI layer on', 'Captured reality', 'Hot topic', 'Photoreal, animated (4D), AI-operable digital twins for enterprise.')}
+  <div class="grid c3"><div class="tile reveal"><div class="ico">A</div><h3>Capture</h3><p>Scans, photogrammetry and 3D scenes of real environments, machinery and spaces, reconstructed as photoreal 4D twins.</p></div>
+  <div class="tile reveal"><div class="ico">B</div><h3>Operate</h3><p>A simulation layer AI agents can drive: query the twin and command it in natural language.</p></div>
+  <div class="tile reveal"><div class="ico">C</div><h3>Deploy</h3><p>Training, inspection, planning and operations, delivered to headset, desktop and browser.</p></div></div>
+</div></section>
+<section class="sheet"><div class="container">
+  ${head2('How we', 'Engage', 'Ways to work with us')}
+  <div class="grid c4">${ENGAGE.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${i + 1}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  <div class="split mt"><div class="reveal"><div class="sec-kicker">What you get</div><p class="lead"><strong>Your project, your IP,</strong> reviewable from a browser at every stage.</p></div>
+  <ul class="checks reveal">${YOU_GET.map(x => `<li>${x}</li>`).join('')}</ul></div>
+</div></section>
+<section class="sheet alt"><div class="container">
+  ${head2('Technology', 'Stack', 'Tools')}
+  <div class="chips reveal">${STACK.map(s => `<span class="chip" style="cursor:default">${s}</span>`).join('')}</div>
+</div></section>` });
+
+const vidFilters = [['all', 'All'], ['trailer', 'Trailers'], ['vr', 'VR'], ['webxr', 'WebXR'], ['education', 'Education'], ['art', 'Art & environments']];
+pages.push({ file: 'showreel.html', title: 'Showreel', desc: 'Trailers, VR captures, WebXR walkthroughs and environment art from Iconic Spark.', body: `
+${pageHero('Show<span class="outline">reel</span>', 'Trailers, gameplay captures and art breakdowns. Click any video to play it here.', 'Showreel')}
+<section class="sheet dark"><div class="container">
+  <div class="card reveal" style="margin-bottom:60px">${thumb({ yt: HERO_VIDEO }, 'Game Trailer Showreel 2026', HERO_VIDEO, 'Featured')}<div class="card-body"><h3>Game Trailer Showreel 2026</h3><p>Cinematic trailers for Steam, Meta Quest and mobile.</p></div></div>
+  <div class="chips filters" data-filter-group="#video-grid" role="group" aria-label="Filter videos">${vidFilters.map(([k, l], i) => `<button class="chip${i ? '' : ' is-on'}" type="button" data-filter="${k}" aria-pressed="${i ? 'false' : 'true'}">${l}</button>`).join('')}</div>
+  <div class="grid c3" id="video-grid">${VIDEOS.slice(1).map(videoCard).join('')}</div>
+  <div class="center mt">${btn(SITE.youtube, 'Full channel on YouTube', '', ext)}</div>
+</div></section>` });
+
+pages.push({ file: 'about.html', title: 'About', desc: 'Iconic Spark is a game art and immersive technology studio in Peshawar, Pakistan, delivering for clients in the US, Canada, Australia, the UK and the Gulf.', body: `
+${pageHero('About <span class="outline">The studio</span>', `${SITE.location}. Delivering for clients in the United States, Canada, Australia, the United Kingdom and the Gulf.`, 'About', 'gzjs31G0H6Q')}
+<section class="sheet"><div class="container">
+  <div class="split wide-left"><div class="reveal"><div class="sec-kicker">Who we are</div><p class="lead"><strong>Multiple teams of developers, 3D and 2D artists, technical artists and designers</strong> building real-time interactive experiences across VR, AR, MR, WebXR, PC and mobile.</p></div>
+  <div class="reveal"><p>We work two ways: as a direct product studio shipping our own titles to the Meta Horizon Store, Steam and the open web, and as an embedded subcontract partner for international studios and agencies that need senior Unity, Unreal and spatial-computing capacity without hiring in-house.</p>
+  <p>Everything in our portfolio is shipped, live and playable. Our WebXR platform runs on our own custom virtual private servers, so clients get dedicated infrastructure, private staging environments and full control over data residency.</p>
+  <p><strong style="color:var(--accent);font-weight:500">${SITE.founder}</strong>, Founder &amp; CEO</p></div></div>
+  <div class="mt">${stats()}</div>
+</div></section>
+<section class="sheet dark"><div class="container">
+  <div class="split"><div class="reveal"><div class="sec-kicker">In the news</div><h2 style="font-size:clamp(40px,5vw,80px)">Featured on <span class="outline">7NEWS</span></h2><p class="mt-s">Our multiplayer WebXR Football Mindset build, Brains, Boots &amp; Beyond VR, was picked up by Australian national news coverage.</p>
+  <div class="hero-actions">${btn('https://saltysharks.itch.io/football-mindset-experience', 'Play the build', '', ext)}</div></div>
+  <div class="card reveal">${thumb({ yt: 'gzjs31G0H6Q' }, 'Brains, Boots & Beyond VR — Featured on 7NEWS', 'gzjs31G0H6Q')}</div></div>
+</div></section>
+<section class="sheet"><div class="container">
+  ${head2('Companies we', 'Work with', 'Partners', 'Actively engaged as a white-label, subcontract and co-development partner. References on request, subject to each client’s NDA.')}
+  ${clients()}
+</div></section>
+<section class="sheet alt"><div class="container">
+  ${head2('How we', 'Engage', 'Ways to work with us')}
+  <div class="grid c4">${ENGAGE.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${i + 1}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+</div></section>` });
+
+pages.push({ file: 'contact.html', title: 'Contact', desc: 'Start a project with Iconic Spark. Fixed-scope delivery, dedicated teams, white-label subcontracting and prototype sprints.', cta: false, body: `
+${pageHero('Let’s <span class="outline">Talk</span>', 'Tell us about the project. We reply with a scoped plan, a team and a timeline.', 'Contact', 'rINUsgDeqqc')}
+<section class="sheet"><div class="container"><div class="split wide-left">
+  <div class="reveal"><div class="sec-kicker">Project brief</div>
+    <form class="form" id="contact-form" data-to="${SITE.email}">
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="f-company">Company / studio</label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div><label for="f-type">Project type</label><select id="f-type" name="type">${['Game development', 'VR / AR / MR experience', 'WebXR platform', 'Digital twin / Spatial AI', 'Enterprise VR training', '3D art & content', 'Dedicated team / white-label', 'Other'].map(o => `<option>${o}</option>`).join('')}</select></div>
+      <div class="full"><label for="f-budget">Engagement</label><select id="f-budget" name="budget">${['Not sure yet', 'Prototype sprint', 'Fixed-scope project', 'Dedicated team / staff augmentation', 'White-label subcontracting'].map(o => `<option>${o}</option>`).join('')}</select></div>
+      <div class="full"><label for="f-msg">About the project</label><textarea id="f-msg" name="message" required placeholder="Platforms, timeline, references, anything that helps."></textarea></div>
+      <div class="full"><button class="btn dark" type="submit">Send brief ${ARROW}</button></div>
+      <p class="form-note full" id="form-status" role="status">Sending opens your email app with the brief filled in.</p>
+    </form></div>
+  <aside class="contact-card reveal"><h3>Direct line</h3><dl>
+    <dt>Founder &amp; CEO</dt><dd>${SITE.founder}</dd>
+    <dt>Email</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd>
+    <dt>Studio</dt><dd>${SITE.location}</dd>
+    <dt>Showreel</dt><dd><a href="${SITE.youtube}" ${ext}>youtube.com/@iconicspark1264</a></dd>
+    <dt>Live WebXR platform</dt><dd><a href="${SITE.worlds}" ${ext}>worlds.saltysharks.io</a></dd>
+    <dt>Video &amp; APK library</dt><dd><a href="${SITE.drive}" ${ext}>Google Drive</a></dd></dl></aside>
+</div></div></section>` });
+
+pages.push({ file: 'shop.html', title: 'Shop', desc: 'Game-ready assets from Iconic Spark: prop packs, individual props and full environments.', body: `
+${pageHero('Asset <span class="outline">Shop</span>', 'Browse our selection of assets available for purchase online. We offer prop packs, individual props and full environments on multiple storefronts.', 'Shop', 'zvx9KYJ7S-g')}
+<section class="sheet"><div class="container">
+  <div class="grid c3">${[['zvx9KYJ7S-g', 'Low Poly Environments'], ['ZCaox36d2z0', 'Stylized Golf Course'], ['Ntjmm26S_rA', 'Stylized Racing Environment'], ['YkqDnrkQTnQ', 'Stylized Mobile Environments'], ['iLpS_o_MeBE', 'Characters'], ['uv-5pcw5I2Y', 'Product Models & Animation']].map(([id, t]) => `<article class="card reveal">${thumb({ yt: id }, t, id)}<div class="card-body"><h3>${t}</h3><div class="card-links">${linkArrow('contact.html', 'Enquire')}</div></div></article>`).join('')}</div>
+  <p class="center mt reveal">Looking for a specific pack or a custom environment? ${linkArrow('contact.html', 'Get in touch')}</p>
+</div></section>` });
+
+// Legal pages: text is carried over verbatim from the previous site (./legacy/*.html)
+const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+function legacyProse(slug) {
+  const f = path.join(LEGACY, slug + '.html');
+  if (!fs.existsSync(f)) return '<p>Policy text pending.</p>';
+  const h = fs.readFileSync(f, 'utf8'); const m = h.slice(h.indexOf('role="main"'));
+  const re = /<(h[1-3]|p|li)\b[^>]*>([\s\S]*?)<\/\1>/g; let x, out = [], inList = false;
+  while ((x = re.exec(m))) {
+    const t = decode(x[2].replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+    if (!t || /^iconic spark game studio$/i.test(t) || /^privacy$/i.test(t)) continue;
+    const li = x[1] === 'li';
+    if (li && !inList) { out.push('<ul>'); inList = true; } if (!li && inList) { out.push('</ul>'); inList = false; }
+    const heading = x[1] !== 'p' && !li || (t.length < 90 && /^\d+\.\s/.test(t)) || /^privacy policy/i.test(t) && t.length < 80;
+    out.push(li ? `<li>${esc(t)}</li>` : heading ? `<h3>${esc(t)}</h3>` : `<p>${esc(t)}</p>`);
+  }
+  if (inList) out.push('</ul>');
+  return out.join('\n');
+}
+for (const [slug, label] of LEGAL) pages.push({ file: slug + '.html', title: label, desc: label + ' for Iconic Spark games and apps.', cta: false, body: `
+${pageHero(label.replace('Privacy Policy', 'Privacy <span class="outline">Policy</span>').replace(' — ', '<br><span style="font-size:.45em">') + (label.includes('—') ? '</span>' : ''), '', 'Privacy')}
+<section class="sheet"><div class="container"><div class="prose">${legacyProse(slug)}
+<h3>Other policies</h3><ul>${LEGAL.filter(l => l[0] !== slug).map(([s, l]) => `<li><a href="${s}.html">${l}</a></li>`).join('')}</ul></div></div></section>` });
+
+pages.push({ file: '404.html', title: 'Page not found', cta: false, body: `
+<section class="hero"><div class="hero-bg"><img src="${yt(HERO_VIDEO)}" data-yt="${HERO_VIDEO}" alt=""></div><div class="container"><div class="eyebrow">Error 404</div>
+<h1 class="display"><span class="row">Game</span><span class="row"><span class="outline">Over</span></span></h1><p class="hero-sub">That page does not exist. Respawn at the home page.</p><div class="hero-actions">${btn('index.html', 'Back to home')}${btn('games.html', 'Our projects', 'ghost')}</div></div></section>` });
+
+/* ------------------------------------------------------------------ write */
+fs.mkdirSync(path.join(OUT, 'assets', 'img'), { recursive: true });
+for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), layout(p));
+fs.writeFileSync(path.join(OUT, 'assets', 'img', 'favicon.svg'), SPARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''));
+const indexable = pages.filter(p => p.file !== '404.html');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${SITE.url}/${p.file === 'index.html' ? '' : p.file.replace(/\.html$/, '')}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// Old Google Sites address /home -> /
+fs.writeFileSync(path.join(OUT, 'home.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${SITE.name}</title><link rel="canonical" href="${SITE.url}/"><meta http-equiv="refresh" content="0; url=./"><meta name="robots" content="noindex"></head><body><a href="./">Continue to ${SITE.name}</a></body></html>
+`);
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+console.log(`Built ${pages.length} pages -> ${OUT}`);
