@@ -487,3 +487,6 @@ a.thumb { cursor: pointer; }
 .is-entering-up .curtain i:nth-child(1) { animation-delay: .12s; }
 @keyframes curtainDownIn { from { transform: translateY(-101%); } to { transform: translateY(0); } }
 @keyframes curtainDownOut { from { transform: translateY(0); } to { transform: translateY(101%); } }
+
+/* phones: stop the browser pull-to-refresh so a pull at the top goes to the previous page */
+html, body { overscroll-behavior-y: none; }
