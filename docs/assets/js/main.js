@@ -102,5 +102,66 @@
     } catch (e) {}
   }
 
+  // Continuous scrolling: keep scrolling past the end of a page to open the next one,
+  // or scroll up past the top to go back to the end of the previous one.
+  var nextEl = doc.querySelector('[data-next]'), prevEl = doc.querySelector('[data-prev]');
+  if (nextEl || prevEl) {
+    var need = 300, going = false, startY = null, ready = false;
+    var acc = { down: 0, up: 0 }, timers = {};
+    var els = { down: nextEl, up: prevEl };
+    var cameUp = root.classList.contains('is-entering-up');
+    var toBottom = function () { window.scrollTo(0, doc.documentElement.scrollHeight); };
+    if (cameUp) {
+      // arriving from the page after this one: land at the end, where the visitor left off
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+      root.style.scrollBehavior = 'auto';
+      toBottom(); window.addEventListener('load', function () { toBottom(); root.style.scrollBehavior = ''; });
+    }
+    setTimeout(function () { ready = true; }, 900); // ignore leftover scroll momentum from the previous page
+    var atBottom = function () { return window.innerHeight + window.scrollY >= doc.documentElement.scrollHeight - 4; };
+    var atTop = function () { return window.scrollY <= 0; };
+    var blocked = function () { return going || !ready || root.classList.contains('nav-open') || (modal && modal.classList.contains('is-open')); };
+    var go = function (dir) {
+      if (going || !els[dir]) return; going = true;
+      try { sessionStorage.setItem('isx-next', dir === 'up' ? 'up' : '1'); } catch (e) {}
+      els[dir].style.setProperty('--p', 1);
+      root.classList.add(dir === 'up' ? 'is-leaving-up' : 'is-leaving');
+      setTimeout(function () { window.location.href = els[dir].href; }, 560);
+    };
+    var set = function (dir, v) {
+      var el = els[dir]; if (!el) return;
+      acc[dir] = Math.max(0, Math.min(need, v));
+      el.style.setProperty('--p', acc[dir] / need);
+      el.classList.toggle('is-arming', acc[dir] > 0);
+      if (acc[dir] >= need) go(dir);
+    };
+    var decay = function (dir) { clearTimeout(timers[dir]); timers[dir] = setTimeout(function () { if (!going) set(dir, 0); }, 1500); };
+    var push = function (dir, amount) { set(dir, acc[dir] + amount); decay(dir); };
+    window.addEventListener('wheel', function (e) {
+      if (blocked()) return;
+      if (e.deltaY > 0) { set('up', 0); if (atBottom()) push('down', Math.min(e.deltaY, 110)); }
+      else if (e.deltaY < 0) { set('down', 0); if (atTop()) push('up', Math.min(-e.deltaY, 110)); }
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (blocked() || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) return;
+      if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atBottom()) push('down', 110);
+      if ((e.key === 'ArrowUp' || e.key === 'PageUp') && atTop()) push('up', 110);
+    });
+    window.addEventListener('touchstart', function (e) { startY = (atBottom() || atTop()) ? e.touches[0].clientY : null; }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (blocked() || startY === null) return;
+      var dy = startY - e.touches[0].clientY;
+      if (dy > 0 && atBottom()) set('down', dy * 2.4);
+      else if (dy < 0 && atTop()) set('up', -dy * 2.4);
+    }, { passive: true });
+    window.addEventListener('touchend', function () { startY = null; if (!going) { set('down', 0); set('up', 0); } });
+    [['down', nextEl], ['up', prevEl]].forEach(function (pair) {
+      if (pair[1]) pair[1].addEventListener('click', function (e) { e.preventDefault(); go(pair[0]); });
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { going = false; root.classList.remove('is-leaving', 'is-leaving-up'); set('down', 0); set('up', 0); }
+    });
+  }
+
   var y = doc.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
