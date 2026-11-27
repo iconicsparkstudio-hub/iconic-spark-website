@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'docs'); // GitHub Pages serves the /docs folder
 const LEGACY = path.join(ROOT, 'legacy');
+// Version tag on the stylesheet and script URLs, so browsers fetch new copies whenever they change
+import crypto from 'node:crypto';
+const ASSET_V = crypto.createHash('md5').update(fs.readFileSync(path.join(OUT, 'assets/css/style.css'))).update(fs.readFileSync(path.join(OUT, 'assets/js/main.js'))).digest('hex').slice(0, 8);
 
 /* ------------------------------------------------------------------ data */
 const SITE = {
@@ -412,7 +415,7 @@ function layout({ file, title, desc = SITE.desc, body, cta = true, strips = true
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=${ASSET_V}">
 ${[...(file === 'index.html' ? [ld] : []), ...pageLd].map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}
 </head>
 <body>
@@ -452,7 +455,7 @@ ${prevFile ? `<a class="prev-page" href="${prevFile}" data-prev aria-label="Prev
   <a href="contact.html" class="fab-main">${I_BRIEF}<span>Get a quote</span></a>
 </div>
 <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player"><div class="modal-box"><div class="modal-bar"><span class="modal-title"></span><button class="modal-close" type="button">Close ✕</button></div><div class="modal-frame"></div></div></div>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>
 `;
