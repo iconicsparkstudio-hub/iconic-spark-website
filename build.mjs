@@ -381,9 +381,14 @@ const stats = () => `<div class="stats reveal">${[['10', 'Live WebXR worlds, sel
 const pageHero = (title, sub, crumb, img = HERO_VIDEO) => `<section class="page-hero"><div class="hero-bg"><img src="${yt(img)}" data-yt="${img}" alt="" fetchpriority="high"></div><div class="container">
   <div class="crumbs"><a href="index.html">Home</a><i>/</i>${crumb}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></section>`;
 
+// Continuous scrolling: at the end of each page, scrolling further plays a transition and opens the next page
+const FLOW = ['index.html', 'games.html', 'worlds.html', 'services.html', 'outsourcing.html', 'showreel.html', 'blog.html', 'about.html', 'contact.html'];
+const FLOW_LABEL = { 'index.html': 'Home', 'games.html': 'Games', 'worlds.html': 'WebXR Worlds', 'services.html': 'Services', 'outsourcing.html': 'Outsourcing', 'showreel.html': 'Showreel', 'blog.html': 'Blog', 'about.html': 'About', 'contact.html': 'Contact' };
 function layout({ file, title, desc = SITE.desc, body, cta = true, strips = true, ld: pageLd = [], ogImage }) {
   const canon = `${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
   const full = file === 'index.html' ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
+  const nextFile = FLOW[FLOW.indexOf(file) + 1] && FLOW.indexOf(file) > -1 ? FLOW[FLOW.indexOf(file) + 1] : null;
+  const prevFile = FLOW.indexOf(file) > 0 ? FLOW[FLOW.indexOf(file) - 1] : null;
   const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/assets/img/logo-full.png', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'], description: SITE.desc, areaServed: ['United States', 'Canada', 'Australia', 'United Kingdom', 'Gulf region'], knowsAbout: ['Game development outsourcing', 'Unity development', 'Unreal Engine development', 'VR development', 'AR development', 'WebXR', 'Digital twins', 'Spatial AI', '3D game art', 'Multiplayer networking'] };
   return `<!doctype html>
 <html lang="en">
@@ -401,6 +406,7 @@ function layout({ file, title, desc = SITE.desc, body, cta = true, strips = true
 <meta property="og:image" content="${ogImage || yt(HERO_VIDEO)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0f10">
+<script>try{var d=sessionStorage.getItem('isx-next');if(d){sessionStorage.removeItem('isx-next');document.documentElement.classList.add(d==='up'?'is-entering-up':'is-entering')}}catch(e){}</script>
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -436,6 +442,9 @@ ${cta ? `<section class="cta"><div class="container wrap reveal"><h2><span>Let�
   <div class="footer-bottom"><span>© <span id="year">2026</span> ${SITE.name}. All rights reserved.</span>
     <ul><li><a href="privacy.html">Privacy policies</a></li>${LEGAL_GROUPS.map(([g, l]) => `<li><a href="privacy.html#${g}">${l}</a></li>`).join('')}</ul></div>
 </div></footer>
+${nextFile ? `<a class="next-page" href="${nextFile}" data-next aria-label="Next page: ${FLOW_LABEL[nextFile]}"><span class="np-label">Keep scrolling</span><span class="np-title">Next: ${FLOW_LABEL[nextFile]} ${ARROW}</span><span class="np-bar"><i></i></span></a>` : ''}
+${prevFile ? `<a class="prev-page" href="${prevFile}" data-prev aria-label="Previous page: ${FLOW_LABEL[prevFile]}"><span>Back to ${FLOW_LABEL[prevFile]}</span><i></i></a>` : ''}
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="fab" aria-label="Quick contact">
   <a href="${SITE.whatsapp}" ${ext} class="fab-wa">${I_CHAT}<span>WhatsApp</span></a>
   <a href="tel:${SITE.phone}" class="fab-call">${I_PHONE}<span>Call</span></a>
