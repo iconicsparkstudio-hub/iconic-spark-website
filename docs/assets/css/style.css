@@ -519,3 +519,8 @@ html, body { overscroll-behavior-y: none; }
 @keyframes stripesRiseOut { from { transform: translateY(0); opacity: 1; } 35% { opacity: 1; } to { transform: translateY(-45%); opacity: 0; } }
 @keyframes stripesFallIn { from { transform: translateY(-45%); opacity: 0; } 60% { opacity: 1; } to { transform: translateY(0); opacity: 1; } }
 @keyframes stripesFallOut { from { transform: translateY(0); opacity: 1; } 35% { opacity: 1; } to { transform: translateY(45%); opacity: 0; } }
+
+/* three panels only: one red, one yellow, one blue (fade effect kept) */
+.curtain i:nth-child(1) { background: #EE1C25; }
+.curtain i:nth-child(2) { background: #FFC400; }
+.curtain i:nth-child(3) { background: #2F5FE0; }
