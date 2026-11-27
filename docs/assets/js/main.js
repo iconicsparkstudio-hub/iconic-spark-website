@@ -94,5 +94,13 @@
     });
   }
 
+  // contact.html?topic=... pre-fills the message
+  if (form) {
+    try {
+      var topic = new URLSearchParams(window.location.search).get('topic');
+      if (topic) form.elements['message'].value = 'I am interested in: ' + topic.slice(0, 120) + '\n\n';
+    } catch (e) {}
+  }
+
   var y = doc.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
