@@ -447,3 +447,30 @@ a.thumb { cursor: pointer; }
   .fab .fab-main { height: 62px; padding: 0 4px; }
   .sheet.strip .hero-actions .btn, .cta .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ---------- Continuous scrolling: next-page bar + page transition ---------- */
+.next-page { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 8px 26px; flex-wrap: wrap; text-align: center; padding: 44px 20px 50px; background: var(--primary); color: var(--primary-ink); overflow: hidden; }
+.np-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; display: inline-flex; align-items: center; gap: 10px; }
+.np-label::before { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: npBounce 1.4s ease-in-out infinite; }
+@keyframes npBounce { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
+.np-title { font-family: var(--display); font-size: clamp(34px, 5vw, 72px); text-transform: uppercase; line-height: 1; display: inline-flex; align-items: center; gap: .3em; transition: transform .3s; }
+.np-title svg { width: .5em; height: .5em; stroke-width: 1.6; }
+.next-page:hover .np-title, .next-page.is-arming .np-title { transform: scale(1.04); }
+.np-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: rgba(28,19,0,.18); }
+.np-bar i { display: block; height: 100%; background: var(--red); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .18s linear; }
+.curtain { position: fixed; inset: 0; z-index: 500; pointer-events: none; display: flex; }
+.curtain i { flex: 1; transform: translateY(101%); }
+.curtain i:nth-child(1) { background: var(--red); }
+.curtain i:nth-child(2) { background: var(--primary); }
+.curtain i:nth-child(3) { background: var(--blue); }
+.is-leaving .curtain i { transform: translateY(0); transition: transform .46s cubic-bezier(.7, 0, .2, 1); }
+.is-leaving .curtain i:nth-child(2) { transition-delay: .05s; }
+.is-leaving .curtain i:nth-child(3) { transition-delay: .1s; }
+.is-entering .curtain i { animation: curtainOut .6s cubic-bezier(.7, 0, .2, 1) both; }
+.is-entering .curtain i:nth-child(2) { animation-delay: .06s; }
+.is-entering .curtain i:nth-child(3) { animation-delay: .12s; }
+@keyframes curtainOut { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
+
+/* inner-page hero text sits above the darkened background image */
+.page-hero .container { position: relative; z-index: 1; }
