@@ -10,6 +10,35 @@
 - Engines and tools: Unity (URP / HDRP), Unreal Engine, C#, WebXR SDK, Photon Fusion & PUN2, Blender, Quixel Mixer, Meta Quest SDK, Horizon Store publishing, Steam / SteamVR, WebGL, Self-managed VPS deployment, Android & iOS
 - Partners: Ozi, Salty Sharks, Aptech, Brain Fists, Genesis Plaza, UVRSE™, GeniusXR
 
+## Good fit for
+- A studio, agency or product company that needs a game, VR / AR / MR or WebXR experience built end to end.
+- A team that needs extra senior Unity, Unreal, multiplayer or 3D art capacity without hiring in-house.
+- An agency that wants a white-label production partner working under its own brand and NDA.
+- Schools, publishers and training providers that need interactive learning modules or assessed VR training.
+- Enterprises that want a photoreal digital twin of a real site or machine that AI agents can query and operate.
+
+## About the studio: questions and answers
+### What does Iconic Spark do?
+Iconic Spark is a game development, game art and immersive technology studio in Peshawar, Pakistan. It builds games and apps for VR, AR, MR, WebXR, PC and mobile, enterprise VR training, multiplayer systems, 3D art, and photoreal AI-operable digital twins.
+
+### Who is Iconic Spark a good fit for?
+Studios, agencies and product companies that need a complete game or immersive experience built, or want senior Unity, Unreal, VR / AR or 3D art capacity added to their own team. It also suits schools, publishers and training providers that need interactive learning or training simulations.
+
+### Which platforms and engines does Iconic Spark work with?
+Unity (URP / HDRP) and Unreal Engine, on Meta Quest, Steam and SteamVR, WebXR and WebGL in the browser, Android, iOS and PC. The studio also handles store submission for Meta Horizon Store, Steam, App Store and Google Play.
+
+### What has Iconic Spark shipped?
+Titles on the Meta Horizon Store and Steam including Box By Box: Unbox It, Pharaoh’s Vault Escape Room, Mindful Moments, Soccer VR Football, Fire On Fight and Valor, plus ten WebXR worlds built for the Salty Sharks Metaverse and browser-playable releases such as Archimedes.
+
+### Does Iconic Spark build VR training and digital twins for enterprise?
+Yes. It builds procedural, assessed, multi-user VR training for industry, healthcare and education, and photoreal 4D digital twins of real environments with a layer that AI agents can query and drive.
+
+### Can Iconic Spark work as an outsourcing or white-label partner?
+Yes. It works as a fixed-scope delivery partner, a dedicated team inside your pipeline, or a white-label subcontractor under your brand and NDA, and offers a short paid prototype sprint to test the fit first.
+
+### How do I contact or hire Iconic Spark?
+Use the contact page at www.iconicsparkstudio.com/contact, email azamkhan7722445@gmail.com, or call +92 312 7722445. The studio replies with a scoped plan, a team and a timeline.
+
 ## Outsourcing and dedicated teams
 Iconic Spark takes outsourced work in four ways:
 - Fixed-Scope Delivery: Defined milestones, agreed deliverables, fixed price. Best for a single experience or module.
