@@ -18,12 +18,17 @@ const SITE = {
   email: 'azamkhan7722445@gmail.com',
   phone: '+923127722445',
   phoneLabel: '+92 312 7722445',
+  // Analytics: paste the IDs here and rebuild. Leave empty to keep analytics off.
+  ga4: '',        // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'
+  clarity: '',    // Microsoft Clarity project ID (heatmaps and session recordings)
+  googleVerify: '', // Google Search Console verification code (content of the meta tag)
+  bingVerify: '',   // Bing Webmaster Tools verification code
   whatsapp: 'https://wa.me/923127722445?text=' + encodeURIComponent('Hi Iconic Spark, I have a project to discuss.'),
   founder: 'Azam Ali',
   location: 'Peshawar, Pakistan',
   youtube: 'https://www.youtube.com/@iconicspark1264/videos',
   drive: 'https://drive.google.com/drive/folders/1Ho9sGQW-hNNtIN4OnQmkOO2Y_hpG7TIW?usp=sharing',
-  worlds: 'https://worlds.saltysharks.io/',
+  worlds: 'https://saltysharks.io/', // Salty Sharks Metaverse is a client project: players are sent to the client's site, never to direct build links
   tagline: 'Game Development & Art 路 VR / AR / MR 路 Spatial AI',
   desc: 'Iconic Spark is a game art and immersive technology studio building VR, AR, MR, WebXR, PC and mobile experiences, and AI-operable digital twins for enterprise.',
 };
@@ -372,8 +377,8 @@ const gameCard = g => `<article class="card reveal" data-cat="${g.cat}">${thumb(
   <div class="card-body"><div class="tags">${g.tags.map(t => `<span>${t}</span>`).join('')}</div><h3>${esc(g.t)}</h3><p>${g.d}</p>
   <div class="card-links">${g.links.map(([l, u]) => linkArrow(u, l, ext)).join('')}${g.video ? linkArrow(`https://www.youtube.com/watch?v=${g.video}`, 'Watch trailer', `data-video="${g.video}" data-title="${esc(g.t)}"`) : ''}</div></div></article>`;
 const worldCard = ([name, ver, slug, vid]) => `<article class="card reveal">${thumb(vid ? { yt: vid } : null, name, null, 'Live', true)}
-  <div class="card-body"><div class="tags"><span>Build ${ver}</span><span>WebXR</span><span>No install</span></div><h3>${esc(name)}</h3>
-  <div class="card-links">${linkArrow(`https://worlds.saltysharks.io/${slug}/`, 'Launch world', ext)}${vid ? linkArrow(`https://www.youtube.com/watch?v=${vid}`, 'Watch', `data-video="${vid}" data-title="${esc(name)}"`) : ''}</div></div></article>`;
+  <div class="card-body"><div class="tags"><span>Salty Sharks Metaverse</span><span>WebXR</span><span>No install</span></div><h3>${esc(name)}</h3>
+  <div class="card-links">${linkArrow(SITE.worlds, 'Play on saltysharks.io', ext)}${vid ? linkArrow(`https://www.youtube.com/watch?v=${vid}`, 'Watch', `data-video="${vid}" data-title="${esc(name)}"`) : ''}</div></div></article>`;
 const videoCard = ([id, title, cat]) => `<article class="card reveal" data-cat="${cat}">${thumb({ yt: id }, title, id)}
   <div class="card-body"><h3>${esc(title)}</h3></div></article>`;
 const rows = list => `<div class="rows reveal">${list.map(([t, d, where, u]) => `<a href="${u}" ${ext}><h3>${esc(t)}</h3><span>${d}</span><em>${where} ${ARROW}</em></a>`).join('')}</div>`;
@@ -410,6 +415,9 @@ function layout({ file, title, desc = SITE.desc, body, cta = true, strips = true
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0f10">
 <script>try{var d=sessionStorage.getItem('isx-next');if(d){sessionStorage.removeItem('isx-next');document.documentElement.classList.add(d==='up'?'is-entering-up':'is-entering')}}catch(e){}</script>
+${SITE.googleVerify ? `<meta name="google-site-verification" content="${SITE.googleVerify}">` : ''}${SITE.bingVerify ? `<meta name="msvalidate.01" content="${SITE.bingVerify}">` : ''}
+${SITE.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga4}');</script>` : ''}
+${SITE.clarity ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${SITE.clarity}");</script>` : ''}
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -439,7 +447,7 @@ ${cta ? `<section class="cta"><div class="container wrap reveal"><h2><span>Let鈥
       <a href="mailto:${SITE.email}" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg></a>
       <a href="${SITE.drive}" ${ext} aria-label="Builds and APK library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg></a></div></div>
     <div><h4>Studio</h4><ul>${NAV.slice(1).map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li><a href="shop.html">Shop</a></li></ul></div>
-    <div><h4>Play</h4><ul><li><a href="${SITE.worlds}" ${ext}>Live WebXR platform</a></li><li><a href="games.html#published">Meta Horizon Store</a></li><li><a href="games.html#published">Steam</a></li><li><a href="games.html#mobile">App Store &amp; Google Play</a></li><li><a href="${SITE.drive}" ${ext}>Builds &amp; APK library</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="${SITE.worlds}" ${ext}>Salty Sharks Metaverse</a></li><li><a href="games.html#published">Meta Horizon Store</a></li><li><a href="games.html#published">Steam</a></li><li><a href="games.html#mobile">App Store &amp; Google Play</a></li><li><a href="${SITE.drive}" ${ext}>Builds &amp; APK library</a></li></ul></div>
     <div><h4>Contact</h4><ul><li>${SITE.founder}, Founder &amp; CEO</li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li><a href="tel:${SITE.phone}">${SITE.phoneLabel}</a></li><li>${SITE.location}</li><li><a href="${SITE.youtube}" ${ext}>youtube.com/@iconicspark1264</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>漏 <span id="year">2026</span> ${SITE.name}. All rights reserved.</span>
@@ -507,7 +515,7 @@ pages.push({ file: 'index.html', title: 'Home', body: `
 </div></section>
 
 <section class="sheet alt"><div class="container">
-  ${head2('Live', 'WebXR Worlds', 'Self-hosted platform', 'Ten browser-native 3D worlds on our own servers. Desktop, mobile and VR headsets, with no download.')}
+  ${head2('Live', 'WebXR Worlds', 'Client project 路 Salty Sharks Metaverse', 'Ten browser-native 3D worlds we built for the Salty Sharks Metaverse. Desktop, mobile and VR headsets, with no download.')}
   <div class="grid c4">${[WORLDS[8], WORLDS[7], WORLDS[9], WORLDS[1]].map(worldCard).join('')}</div>
   <div class="center mt">${btn('worlds.html', 'All ten worlds', 'dark')}</div>
 </div></section>
@@ -544,16 +552,17 @@ ${pageHero('Games <span class="outline">&amp; Projects</span>', 'Shipped and liv
   <div class="reveal"><p>See the anatomy and earth-science worlds on our WebXR platform: Respiratory System, Skeleton System, Rocks &amp; Soil and Pyramids of Giza.</p><div class="hero-actions">${btn('worlds.html', 'Explore the worlds', 'dark')}<button class="btn" type="button" data-video="cGbS_DRf4Kw" data-title="Educational demo reel">Educational reel ${PLAY}</button></div></div></div>
 </div></section>` });
 
-pages.push({ file: 'worlds.html', title: 'Live WebXR Worlds', desc: 'Ten browser-native 3D worlds self-hosted by Iconic Spark. Run on desktop, mobile and VR headsets with no download.', body: `
+pages.push({ file: 'worlds.html', title: 'Live WebXR Worlds', desc: 'Ten browser-native 3D worlds built by Iconic Spark for the Salty Sharks Metaverse. Run on desktop, mobile and VR headsets with no download.', body: `
 ${pageHero('Live <span class="outline">WebXR Worlds</span>', 'A production platform of ten browser-native 3D worlds running on our own virtual private servers. Each world runs in-browser on desktop, mobile and VR headsets with no download, and is versioned and maintained as a live product.', 'WebXR Worlds', 'jeFByoiNYZI')}
 <section class="sheet"><div class="container">
-  ${head2('Launch', 'A world', 'worlds.saltysharks.io', 'Opens in a new tab. Put on a headset or just use your browser.')}
+  ${head2('Explore', 'The worlds', 'Client project 路 Salty Sharks Metaverse', 'Built by Iconic Spark for Salty Sharks. To play, head to saltysharks.io.')}
+  <div class="center reveal" style="margin:-20px 0 50px">${btn(SITE.worlds, 'Play on saltysharks.io', 'dark', ext)}</div>
   <div class="grid c3">${WORLDS.map(worldCard).join('')}</div>
 </div></section>
 <section class="sheet dark"><div class="container">
   <div class="split"><div class="reveal"><div class="sec-kicker">Infrastructure</div><p class="lead"><strong>Hosted, versioned and maintained by Iconic Spark</strong> on dedicated VPS infrastructure.</p></div>
   <div class="reveal"><ul class="checks"><li>Build pipeline and release management</li><li>CDN delivery and uptime monitoring</li><li>Private staging environments for client review</li><li>Full control over data residency</li><li>Headset, desktop and mobile from one build</li></ul>
-  <div class="mt-s">${btn(SITE.worlds, 'Open the platform', '', ext)}</div></div></div>
+  <div class="mt-s">${btn(SITE.worlds, 'Visit saltysharks.io', '', ext)}</div></div></div>
 </div></section>` });
 
 pages.push({ file: 'services.html', title: 'Services', desc: 'Digital twins, Physical AI and Spatial AI, enterprise VR training, WebXR platforms, multiplayer networking, 3D content production and game development by Iconic Spark.', body: `
@@ -677,7 +686,7 @@ ${pageHero('Let鈥檚 <span class="outline">Talk</span>', 'Tell us about the proje
     <dt>Phone</dt><dd><a href="tel:${SITE.phone}">${SITE.phoneLabel}</a></dd>
     <dt>Studio</dt><dd>${SITE.location}</dd>
     <dt>Showreel</dt><dd><a href="${SITE.youtube}" ${ext}>youtube.com/@iconicspark1264</a></dd>
-    <dt>Live WebXR platform</dt><dd><a href="${SITE.worlds}" ${ext}>worlds.saltysharks.io</a></dd>
+    <dt>Salty Sharks Metaverse (client project)</dt><dd><a href="${SITE.worlds}" ${ext}>saltysharks.io</a></dd>
     <dt>Video &amp; APK library</dt><dd><a href="${SITE.drive}" ${ext}>Google Drive</a></dd></dl></aside>
 </div></div></section>` });
 
@@ -722,6 +731,7 @@ ${pageHero('Privacy <span class="outline">Policies</span>', 'How our games and a
   ${LEGAL_GROUPS.map(([g, l, where]) => `<div id="${g}" style="scroll-margin-top:110px;margin-bottom:90px">
     ${head2(l, 'Privacy', where)}
     <div class="grid c3">${LEGAL.filter(x => x[2] === g).map(([slug, , , t, d]) => `<a class="tile reveal" href="${slug}.html" style="display:block"><div class="ico" style="font-size:18px">${{ vr: 'VR', steam: 'PC', android: 'AND', ios: 'iOS' }[g]}</div><h3>${esc(t)}</h3><p>${d}</p><span class="link-arrow" style="margin-top:18px">Read policy ${ARROW}</span></a>`).join('')}</div></div>`).join('')}
+  ${SITE.ga4 || SITE.clarity ? `<div class="prose reveal" style="margin-bottom:90px"><h3>This website</h3><p>This website uses ${[SITE.ga4 && 'Google Analytics', SITE.clarity && 'Microsoft Clarity'].filter(Boolean).join(' and ')} to understand how visitors use it, for example which pages are viewed and which buttons are clicked${SITE.clarity ? ', including anonymised recordings of on-page interactions' : ''}. These services may set cookies and collect device and usage information under their own privacy policies. We use this only to improve the site and do not sell it.</p></div>` : ''}
   <div class="split reveal"><div><div class="sec-kicker">Questions</div><p class="lead"><strong>Something not covered here?</strong> Ask us and we will answer directly.</p></div>
   <div><p>For any privacy question or a data request about an Iconic Spark game or app, email <a href="mailto:${SITE.email}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.email}</a> or call <a href="tel:${SITE.phone}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.phoneLabel}</a>.</p>${btn('contact.html', 'Contact us', 'dark')}</div></div>
 </div></section>` });
@@ -784,7 +794,7 @@ ${SERVICES.map(([t, d]) => `- ${t}: ${d}`).join('\n')}
 
 ## Shipped work
 ${GAMES.map(g => `- ${g.t} (${g.tags.join(', ')}): ${g.d}`).join('\n')}
-- Ten live, self-hosted WebXR worlds at ${SITE.worlds}: ${WORLDS.map(w => w[0]).join(', ')}
+- Ten live WebXR worlds built for the Salty Sharks Metaverse (client project, play at ${SITE.worlds}): ${WORLDS.map(w => w[0]).join(', ')}
 
 ## Frequently asked questions
 ${OUTSOURCE_FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
@@ -796,4 +806,6 @@ ${[['', 'Home'], ['outsourcing', 'Outsourcing and dedicated teams'], ['services'
 fs.writeFileSync(path.join(OUT, 'home.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${SITE.name}</title><link rel="canonical" href="${SITE.url}/"><meta http-equiv="refresh" content="0; url=./"><meta name="robots" content="noindex"></head><body><a href="./">Continue to ${SITE.name}</a></body></html>
 `);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// Custom domain for GitHub Pages
+fs.writeFileSync(path.join(OUT, 'CNAME'), 'www.iconicsparkstudio.com' + String.fromCharCode(10));
 console.log(`Built ${pages.length} pages -> ${OUT}`);
