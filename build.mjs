@@ -21,7 +21,7 @@ const SITE = {
   // Analytics: paste the IDs here and rebuild. Leave empty to keep analytics off.
   googleTag: 'GTM-K9WN8TLG', // Google tag for the 'Iconic Spark Website' Analytics property (account: Iconic Spark)
   ga4: '',        // older-style measurement ID, not used
-  clarity: '',    // Microsoft Clarity project ID (heatmaps and session recordings)
+  clarity: 'zkwrlzvdrq',    // Microsoft Clarity project ID (heatmaps and session recordings)
   googleVerify: '', // Google Search Console verification code (content of the meta tag)
   bingVerify: '',   // Bing Webmaster Tools verification code
   whatsapp: 'https://wa.me/923127722445?text=' + encodeURIComponent('Hi Iconic Spark, I have a project to discuss.'),
