@@ -47,7 +47,7 @@ Roles available: Unity Developers, Unreal Engine Developers, VR / AR / MR Engine
 - WebXR Football Mindset Experience (WebVR, Desktop, Multiplayer): Cross-platform WebVR and desktop multiplayer sports-psychology experience. This build was picked up by Australian national news coverage.
 - Archimedes (WebXR, Physics, Learning): Interactive physics and engineering learning experience in the browser.
 - Body Quest (Google Play, Anatomy): Anatomy learning game on Google Play.
-- Ten live, self-hosted WebXR worlds at https://worlds.saltysharks.io/: Great White Dive Adventure, Manta Ray Shoals, Platypus Virtual World, Pyramids of Giza, Respiratory System, Rocks & Soil, Skeleton System, Turtle Beach, Whale Shark Station, Oceans Aquarium
+- Ten live WebXR worlds built for the Salty Sharks Metaverse (client project, play at https://saltysharks.io/): Great White Dive Adventure, Manta Ray Shoals, Platypus Virtual World, Pyramids of Giza, Respiratory System, Rocks & Soil, Skeleton System, Turtle Beach, Whale Shark Station, Oceans Aquarium
 
 ## Frequently asked questions
 ### What can I outsource to Iconic Spark?
