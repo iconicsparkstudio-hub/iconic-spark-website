@@ -70,9 +70,9 @@ Roles available: Unity Developers, Unreal Engine Developers, VR / AR / MR Engine
 - Soccer VR Football (Steam, PC VR): VR football training and skills simulation.
 - Fire On Fight (Steam, PC): Real-time online multiplayer shooter.
 - Valor (Steam, PC): PC title delivered with a partner studio team.
-- Card Shop Rivals (Quest, Steam, Multiplayer VR): Multiplayer VR card shop simulator.
-- Appointment (Steam PC / VR, Quest, Horror): First-person survival horror game.
-- MedVR (Meta Quest, Training, AI): Medical training simulator for Meta Quest, with AI-assisted guidance.
+- Card Shop Rivals (Meta Horizon Store, Quest, Steam, Multiplayer VR): Multiplayer VR card shop simulator.
+- Appointment: Night Shift Escape (Meta Horizon Store, Quest, Steam PC / VR, Horror): First-person survival horror game.
+- MedVR: AI Medical Training Lab (Meta Horizon Store, Quest, Training, AI): Immersive medical training lab for Meta Quest with a conversational AI instructor. Practise anatomy, tool handling and procedural steps as often as you need.
 - WebXR Football Mindset Experience (WebVR, Desktop, Multiplayer): Cross-platform WebVR and desktop multiplayer sports-psychology experience. This build was picked up by Australian national news coverage.
 - Archimedes (WebXR, Physics, Learning): Interactive physics and engineering learning experience in the browser.
 - Body Quest (Google Play, Anatomy): Anatomy learning game on Google Play.
