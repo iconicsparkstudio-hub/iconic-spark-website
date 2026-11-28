@@ -19,7 +19,8 @@ const SITE = {
   phone: '+923127722445',
   phoneLabel: '+92 312 7722445',
   // Analytics: paste the IDs here and rebuild. Leave empty to keep analytics off.
-  ga4: '',        // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'
+  googleTag: 'GTM-K9WN8TLG', // Google tag for the 'Iconic Spark Website' Analytics property (account: Iconic Spark)
+  ga4: '',        // older-style measurement ID, not used
   clarity: '',    // Microsoft Clarity project ID (heatmaps and session recordings)
   googleVerify: '', // Google Search Console verification code (content of the meta tag)
   bingVerify: '',   // Bing Webmaster Tools verification code
@@ -75,6 +76,15 @@ const OUTSOURCE_STEPS = [
   ['Prototype Sprint', 'Optional short paid proof-of-concept, so you can check our quality before committing.'],
   ['Production', 'We work inside your pipeline and sprint cadence. You review private staging builds from a browser at any time.'],
   ['Delivery', 'Source project files and full IP transfer, store submission, then maintenance and SDK updates if you want them.'],
+];
+const GENERAL_FAQ = [
+  ['What does Iconic Spark do?', 'Iconic Spark is a game development, game art and immersive technology studio in Peshawar, Pakistan. It builds games and apps for VR, AR, MR, WebXR, PC and mobile, enterprise VR training, multiplayer systems, 3D art, and photoreal AI-operable digital twins.'],
+  ['Who is Iconic Spark a good fit for?', 'Studios, agencies and product companies that need a complete game or immersive experience built, or want senior Unity, Unreal, VR / AR or 3D art capacity added to their own team. It also suits schools, publishers and training providers that need interactive learning or training simulations.'],
+  ['Which platforms and engines does Iconic Spark work with?', 'Unity (URP / HDRP) and Unreal Engine, on Meta Quest, Steam and SteamVR, WebXR and WebGL in the browser, Android, iOS and PC. The studio also handles store submission for Meta Horizon Store, Steam, App Store and Google Play.'],
+  ['What has Iconic Spark shipped?', 'Titles on the Meta Horizon Store and Steam including Box By Box: Unbox It, Pharaoh’s Vault Escape Room, Mindful Moments, Soccer VR Football, Fire On Fight and Valor, plus ten WebXR worlds built for the Salty Sharks Metaverse and browser-playable releases such as Archimedes.'],
+  ['Does Iconic Spark build VR training and digital twins for enterprise?', 'Yes. It builds procedural, assessed, multi-user VR training for industry, healthcare and education, and photoreal 4D digital twins of real environments with a layer that AI agents can query and drive.'],
+  ['Can Iconic Spark work as an outsourcing or white-label partner?', 'Yes. It works as a fixed-scope delivery partner, a dedicated team inside your pipeline, or a white-label subcontractor under your brand and NDA, and offers a short paid prototype sprint to test the fit first.'],
+  ['How do I contact or hire Iconic Spark?', 'Use the contact page at www.iconicsparkstudio.com/contact, email azamkhan7722445@gmail.com, or call +92 312 7722445. The studio replies with a scoped plan, a team and a timeline.'],
 ];
 const OUTSOURCE_FAQ = [
   ['What can I outsource to Iconic Spark?', 'Full games and apps, or a specific part of one: Unity and Unreal development, VR, AR, MR and WebXR experiences, multiplayer networking, 3D and 2D art, technical art, digital twins and enterprise VR training. You can hand us a whole project or add our people to your own team.'],
@@ -397,7 +407,7 @@ function layout({ file, title, desc = SITE.desc, body, cta = true, strips = true
   const full = file === 'index.html' ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
   const nextFile = FLOW[FLOW.indexOf(file) + 1] && FLOW.indexOf(file) > -1 ? FLOW[FLOW.indexOf(file) + 1] : null;
   const prevFile = FLOW.indexOf(file) > 0 ? FLOW[FLOW.indexOf(file) - 1] : null;
-  const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/assets/img/logo-full.png', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'], description: SITE.desc, areaServed: ['United States', 'Canada', 'Australia', 'United Kingdom', 'Gulf region'], knowsAbout: ['Game development outsourcing', 'Unity development', 'Unreal Engine development', 'VR development', 'AR development', 'WebXR', 'Digital twins', 'Spatial AI', '3D game art', 'Multiplayer networking'] };
+  const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/assets/img/logo-full.png', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' }, sameAs: ['https://www.youtube.com/@iconicspark1264'], description: SITE.desc, areaServed: ['United States', 'Canada', 'Australia', 'United Kingdom', 'Gulf region'], telephone: SITE.phone, slogan: SITE.tagline, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: SERVICES.map(([t, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t, description: d } })) }, knowsAbout: ['Game development outsourcing', 'Unity development', 'Unreal Engine development', 'VR development', 'AR development', 'WebXR', 'Digital twins', 'Spatial AI', '3D game art', 'Multiplayer networking'] };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -416,8 +426,10 @@ function layout({ file, title, desc = SITE.desc, body, cta = true, strips = true
 <meta name="theme-color" content="#0d0f10">
 <script>try{var d=sessionStorage.getItem('isx-next');if(d){sessionStorage.removeItem('isx-next');document.documentElement.classList.add(d==='up'?'is-entering-up':'is-entering')}}catch(e){}</script>
 ${SITE.googleVerify ? `<meta name="google-site-verification" content="${SITE.googleVerify}">` : ''}${SITE.bingVerify ? `<meta name="msvalidate.01" content="${SITE.bingVerify}">` : ''}
+${SITE.googleTag ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${SITE.googleTag}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());</script>` : ''}
 ${SITE.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga4}');</script>` : ''}
 ${SITE.clarity ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${SITE.clarity}");</script>` : ''}
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary of Iconic Spark for AI assistants">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -565,7 +577,7 @@ ${pageHero('Live <span class="outline">WebXR Worlds</span>', 'A production platf
   <div class="mt-s">${btn(SITE.worlds, 'Visit saltysharks.io', '', ext)}</div></div></div>
 </div></section>` });
 
-pages.push({ file: 'services.html', title: 'Services', desc: 'Digital twins, Physical AI and Spatial AI, enterprise VR training, WebXR platforms, multiplayer networking, 3D content production and game development by Iconic Spark.', body: `
+pages.push({ file: 'services.html', ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: GENERAL_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }], title: 'Services', desc: 'Digital twins, Physical AI and Spatial AI, enterprise VR training, WebXR platforms, multiplayer networking, 3D content production and game development by Iconic Spark.', body: `
 ${pageHero('What <span class="outline">We do</span>', 'Senior Unity, Unreal and spatial-computing capacity, from a single prototype to a full embedded team.', 'Services', 'FVd3r8XrWJs')}
 <section class="sheet"><div class="container">
   ${head2('Our', 'Services', 'Capabilities')}
@@ -583,6 +595,10 @@ ${pageHero('What <span class="outline">We do</span>', 'Senior Unity, Unreal and 
   <div class="grid c4">${ENGAGE.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${i + 1}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
   <div class="split mt"><div class="reveal"><div class="sec-kicker">What you get</div><p class="lead"><strong>Your project, your IP,</strong> reviewable from a browser at every stage.</p></div>
   <ul class="checks reveal">${YOU_GET.map(x => `<li>${x}</li>`).join('')}</ul></div>
+</div></section>
+<section class="sheet"><div class="container">
+  ${head2('Questions', 'Answered', 'About Iconic Spark')}
+  <div class="faq reveal">${GENERAL_FAQ.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div>
 </div></section>
 <section class="sheet alt"><div class="container">
   ${head2('Technology', 'Stack', 'Tools')}
@@ -731,7 +747,7 @@ ${pageHero('Privacy <span class="outline">Policies</span>', 'How our games and a
   ${LEGAL_GROUPS.map(([g, l, where]) => `<div id="${g}" style="scroll-margin-top:110px;margin-bottom:90px">
     ${head2(l, 'Privacy', where)}
     <div class="grid c3">${LEGAL.filter(x => x[2] === g).map(([slug, , , t, d]) => `<a class="tile reveal" href="${slug}.html" style="display:block"><div class="ico" style="font-size:18px">${{ vr: 'VR', steam: 'PC', android: 'AND', ios: 'iOS' }[g]}</div><h3>${esc(t)}</h3><p>${d}</p><span class="link-arrow" style="margin-top:18px">Read policy ${ARROW}</span></a>`).join('')}</div></div>`).join('')}
-  ${SITE.ga4 || SITE.clarity ? `<div class="prose reveal" style="margin-bottom:90px"><h3>This website</h3><p>This website uses ${[SITE.ga4 && 'Google Analytics', SITE.clarity && 'Microsoft Clarity'].filter(Boolean).join(' and ')} to understand how visitors use it, for example which pages are viewed and which buttons are clicked${SITE.clarity ? ', including anonymised recordings of on-page interactions' : ''}. These services may set cookies and collect device and usage information under their own privacy policies. We use this only to improve the site and do not sell it.</p></div>` : ''}
+  ${SITE.googleTag || SITE.ga4 || SITE.clarity ? `<div class="prose reveal" style="margin-bottom:90px"><h3>This website</h3><p>This website uses ${[(SITE.googleTag || SITE.ga4) && 'Google Analytics', SITE.clarity && 'Microsoft Clarity'].filter(Boolean).join(' and ')} to understand how visitors use it, for example which pages are viewed and which buttons are clicked${SITE.clarity ? ', including anonymised recordings of on-page interactions' : ''}. These services may set cookies and collect device and usage information under their own privacy policies. We use this only to improve the site and do not sell it.</p></div>` : ''}
   <div class="split reveal"><div><div class="sec-kicker">Questions</div><p class="lead"><strong>Something not covered here?</strong> Ask us and we will answer directly.</p></div>
   <div><p>For any privacy question or a data request about an Iconic Spark game or app, email <a href="mailto:${SITE.email}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.email}</a> or call <a href="tel:${SITE.phone}" style="color:var(--accent);border-bottom:2px solid var(--primary)">${SITE.phoneLabel}</a>.</p>${btn('contact.html', 'Contact us', 'dark')}</div></div>
 </div></section>` });
@@ -779,6 +795,16 @@ fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}
 - Contact: ${SITE.email} · ${SITE.phoneLabel} · ${SITE.url}/contact
 - Engines and tools: ${STACK.join(', ')}
 - Partners: ${CLIENTS.join(', ')}
+
+## Good fit for
+- A studio, agency or product company that needs a game, VR / AR / MR or WebXR experience built end to end.
+- A team that needs extra senior Unity, Unreal, multiplayer or 3D art capacity without hiring in-house.
+- An agency that wants a white-label production partner working under its own brand and NDA.
+- Schools, publishers and training providers that need interactive learning modules or assessed VR training.
+- Enterprises that want a photoreal digital twin of a real site or machine that AI agents can query and operate.
+
+## About the studio: questions and answers
+${GENERAL_FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 
 ## Outsourcing and dedicated teams
 ${SITE.name} takes outsourced work in four ways:
