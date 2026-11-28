@@ -524,3 +524,24 @@ html, body { overscroll-behavior-y: none; }
 .curtain i:nth-child(1) { background: #EE1C25; }
 .curtain i:nth-child(2) { background: #FFC400; }
 .curtain i:nth-child(3) { background: #2F5FE0; }
+
+/* brand icon in the centre of the page-transition panels */
+.curtain::after { content: ""; position: absolute; left: 50%; top: 50%; width: 210px; height: 210px; margin: -105px 0 0 -105px; border-radius: 50%; background: #0d0f10 url("../img/logo-mark.png") center / 70% auto no-repeat; box-shadow: 0 0 0 6px #fff, 0 18px 50px rgba(0, 0, 0, .45); opacity: 0; transform: scale(.6); }
+.is-leaving .curtain::after, .is-leaving-up .curtain::after { animation: brandIn .42s .12s cubic-bezier(.2, .9, .3, 1.2) both; }
+.is-entering .curtain::after, .is-entering-up .curtain::after { animation: brandOut .55s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes brandIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes brandOut { from { opacity: 1; transform: scale(1); } 40% { opacity: 1; } to { opacity: 0; transform: scale(1.12); } }
+@media (max-width: 640px) { .curtain::after { width: 150px; height: 150px; margin: -75px 0 0 -75px; } }
+
+/* ---------- Logo lockup divided across the three transition panels ---------- */
+.curtain::after { content: none; }
+.curtain i { overflow: hidden; }
+.curtain i::before, .curtain i::after {
+  position: absolute; top: 50%; width: 300%; height: 2.9em; margin-top: -1.45em; box-sizing: border-box;
+  font: 400 min(8.3vw, 150px)/2.9em var(--display); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; text-align: left;
+}
+.curtain i::before { content: "ICONIC"; color: #fff; padding-left: calc(150% - 1.507em); background: #0d0f10 url("../img/logo-mark.png") calc(50% - 2.902em) 50% / 2.09em auto no-repeat; border-top: .09em solid #fff; border-bottom: .09em solid #fff; line-height: 2.72em; }
+.curtain i::after { content: "SPARK"; color: #FFAB00; padding-left: calc(150% + 1.393em); }
+.curtain i:nth-child(1)::before, .curtain i:nth-child(1)::after { left: 0; }
+.curtain i:nth-child(2)::before, .curtain i:nth-child(2)::after { left: -100%; }
+.curtain i:nth-child(3)::before, .curtain i:nth-child(3)::after { left: -200%; }
