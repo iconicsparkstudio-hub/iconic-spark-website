@@ -832,6 +832,8 @@ ${[['', 'Home'], ['outsourcing', 'Outsourcing and dedicated teams'], ['services'
 fs.writeFileSync(path.join(OUT, 'home.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${SITE.name}</title><link rel="canonical" href="${SITE.url}/"><meta http-equiv="refresh" content="0; url=./"><meta name="robots" content="noindex"></head><body><a href="./">Continue to ${SITE.name}</a></body></html>
 `);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// Google Search Console ownership file (must stay on the site to remain verified)
+fs.writeFileSync(path.join(OUT, 'google04d310fffe73167d.html'), 'google-site-verification: google04d310fffe73167d.html');
 // Custom domain for GitHub Pages
 fs.writeFileSync(path.join(OUT, 'CNAME'), 'www.iconicsparkstudio.com' + String.fromCharCode(10));
 console.log(`Built ${pages.length} pages -> ${OUT}`);
