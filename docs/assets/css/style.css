@@ -545,3 +545,14 @@ html, body { overscroll-behavior-y: none; }
 .curtain i:nth-child(1)::before, .curtain i:nth-child(1)::after { left: 0; }
 .curtain i:nth-child(2)::before, .curtain i:nth-child(2)::after { left: -100%; }
 .curtain i:nth-child(3)::before, .curtain i:nth-child(3)::after { left: -200%; }
+
+/* ---------- Transition v3: icon on the red panel, ICONIC on yellow, SPARK on blue (no band) ---------- */
+.curtain i::after, .curtain i:nth-child(n)::after { content: none; }
+.curtain i::before, .curtain i:nth-child(n)::before {
+  position: absolute; left: 0; top: 50%; width: 100%; height: auto; margin: 0; padding: 0; border: 0; background: none;
+  transform: translateY(-50%); text-align: center; white-space: nowrap;
+  font: 400 min(7.4vw, 124px)/1 var(--display); letter-spacing: .04em; text-transform: uppercase;
+}
+.curtain i:nth-child(1)::before { content: ""; height: min(22vw, 300px); background: url("../img/logo-mark.png") center / contain no-repeat; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .35)); }
+.curtain i:nth-child(2)::before { content: "ICONIC"; color: #0d0f10; }
+.curtain i:nth-child(3)::before { content: "SPARK"; color: #fff; }
