@@ -107,7 +107,7 @@ const YOU_GET = [
 // img: {yt:'id'} | {steam:'appid'} | null.   cat: published | originals | webxr | education
 const GAMES = [
   { t: 'Box By Box – Unbox It (BBX)', cat: 'published originals', tags: ['Meta Horizon Store', 'Quest'], d: 'Photoreal room-organising simulation. Original IP.', img: { yt: 'dwPZFLN05uU' }, video: 'dwPZFLN05uU', links: [['Meta Store', 'https://www.meta.com/experiences/box-by-box-unbox-it-bbx/1320757784447895/']], badge: 'Live' },
-  { t: 'Pharaoh’s Vault Escape Room', cat: 'published webxr', tags: ['Meta Horizon Store', 'Quest', 'Web'], d: 'Egyptian tomb escape room with physics puzzle systems. Also playable in the browser with no headset or install.', img: { yt: 'EdbD8A8sHjg' }, video: 'EdbD8A8sHjg', links: [['Meta Store', 'https://www.meta.com/experiences/pharaohs-vault-escape-room/1129026526966891/'], ['Play in browser', 'https://saltysharks.itch.io/pharaohs-vault-escape-room']], badge: 'Live' },
+  { t: 'Pharaoh’s Vault Escape Room', cat: 'published webxr', tags: ['Meta Horizon Store', 'Quest', 'Web'], d: 'Egyptian tomb escape room with physics puzzle systems. A web version is available through the Salty Sharks Metaverse.', img: { yt: 'EdbD8A8sHjg' }, video: 'EdbD8A8sHjg', links: [['Meta Store', 'https://www.meta.com/experiences/pharaohs-vault-escape-room/1129026526966891/'], ['Play on saltysharks.io', 'https://saltysharks.io/']], badge: 'Live' },
   { t: 'Mindful Moments', cat: 'published', tags: ['Meta Horizon Store', 'Quest'], d: 'Guided mindfulness and relaxation in immersive VR.', img: { yt: 'emMccWc1HO4' }, links: [['Meta Store', 'https://www.meta.com/experiences/mindful-moments/24210209858630331/']], badge: 'Live' },
   { t: 'Soccer VR Football', cat: 'published', tags: ['Steam', 'PC VR'], d: 'VR football training and skills simulation.', img: { steam: '1546140' }, links: [['Steam', 'https://store.steampowered.com/app/1546140/Soccer_VR_Football/']], badge: 'Live' },
   { t: 'Fire On Fight', cat: 'published', tags: ['Steam', 'PC'], d: 'Real-time online multiplayer shooter.', img: { steam: '1092050' }, links: [['Steam', 'https://store.steampowered.com/app/1092050/Fire_On_Fight__Online_Multiplayer_Shooter/']], badge: 'Live' },
@@ -115,7 +115,7 @@ const GAMES = [
   { t: 'Card Shop Rivals', cat: 'originals', tags: ['Meta Horizon Store', 'Quest', 'Steam', 'Multiplayer VR'], d: 'Multiplayer VR card shop simulator.', img: { yt: 'Ws9kPkVByIk' }, video: 'Ws9kPkVByIk', links: [['Pre-order on Meta Store', 'https://www.meta.com/experiences/card-shop-rivals/1381779631679043/']], badge: 'Pre-order' },
   { t: 'Appointment: Night Shift Escape', cat: 'originals', tags: ['Meta Horizon Store', 'Quest', 'Steam PC / VR', 'Horror'], d: 'First-person survival horror game.', img: { yt: 'rINUsgDeqqc' }, video: 'rINUsgDeqqc', links: [['Pre-order on Meta Store', 'https://www.meta.com/experiences/appointment-night-shift-escape/1378431812013825/']], badge: 'Pre-order' },
   { t: 'MedVR: AI Medical Training Lab', cat: 'originals education', tags: ['Meta Horizon Store', 'Quest', 'Training', 'AI'], d: 'Immersive medical training lab for Meta Quest with a conversational AI instructor. Practise anatomy, tool handling and procedural steps as often as you need.', img: { yt: 'FVd3r8XrWJs' }, video: 'FVd3r8XrWJs', links: [['Pre-order on Meta Store', 'https://www.meta.com/experiences/medvr-ai-medical-training-lab/1381644995025840/']], badge: 'Pre-order' },
-  { t: 'WebXR Football Mindset Experience', cat: 'webxr education', tags: ['WebVR', 'Desktop', 'Multiplayer'], d: 'Cross-platform WebVR and desktop multiplayer sports-psychology experience. This build was picked up by Australian national news coverage.', img: { yt: 'gzjs31G0H6Q' }, video: 'gzjs31G0H6Q', links: [['Play in browser', 'https://saltysharks.itch.io/football-mindset-experience']], badge: 'In the news' },
+  { t: 'WebXR Football Mindset Experience', cat: 'webxr education', tags: ['Client project', 'WebVR', 'Multiplayer'], d: 'Cross-platform WebVR and desktop multiplayer sports-psychology experience. This build was picked up by Australian national news coverage.', img: { yt: 'gzjs31G0H6Q' }, links: [], badge: 'In the news' },
   { t: 'Archimedes', cat: 'webxr education', tags: ['WebXR', 'Physics', 'Learning'], d: 'Interactive physics and engineering learning experience in the browser.', img: { yt: 'vRUVZNNoI-M' }, video: 'vRUVZNNoI-M', links: [['Play in browser', 'https://saltysharks.itch.io/archimedes']], badge: 'Playable' },
   { t: 'Body Quest', cat: 'education', tags: ['Google Play', 'Anatomy'], d: 'Anatomy learning game on Google Play.', img: { yt: 'cGbS_DRf4Kw' }, video: 'cGbS_DRf4Kw', links: [['Google Play', 'https://play.google.com/store/apps/details?id=com.didactoons.bodyquest.free&hl=en-US']], badge: 'Education' },
 ];
@@ -214,7 +214,7 @@ const BLOG = [
       ['p', 'WebXR fits education, training, virtual exhibits, product showcases and multiplayer social spaces. It is less suited to the heaviest high-fidelity games, where a native build still has the edge.'],
       ['h', 'How we use it'],
       ['p', 'Iconic Spark runs a production platform of ten browser-native 3D worlds, covering marine life, human anatomy, earth science and ancient Egypt. They are hosted on our own virtual private servers, versioned and maintained as live products. Because we host them ourselves, clients get dedicated infrastructure, private staging environments and control over where their data lives.'],
-      ['p', 'We also publish browser-playable releases of our own titles, including Pharaoh’s Vault Escape Room and Archimedes, so people can try them with no headset at all.'],
+      ['p', 'We also publish browser-playable releases such as Archimedes, so people can try them with no headset at all.'],
     ] },
   { slug: 'ai-operable-digital-twins', date: '2026-11-28', img: 'FVd3r8XrWJs', tags: ['Digital Twins', 'Spatial AI'],
     title: 'Digital Twins You Can Talk To: The AI Layer on Captured Reality',
@@ -254,8 +254,8 @@ const BLOG = [
       ['p', 'It is a cross-platform sports-psychology experience for football. Players join the same session from a VR headset or a desktop browser, so a group can take part together without everyone needing a headset.'],
       ['h', 'Why we built it for the web'],
       ['p', 'Running in the browser removes the biggest barrier for a programme like this: installation. Participants open a link and they are in. That is the same reason we use WebXR for our education and exhibit worlds.'],
-      ['h', 'Try it'],
-      ['p', 'The build is playable in the browser, and there is a video walkthrough on our channel. If you are planning something similar for sport, education or training, we would be glad to talk it through.'],
+      ['h', 'Planning something similar?'],
+      ['p', 'This was a client project, so the build itself is not publicly available. If you are planning something similar for sport, education or training, we would be glad to talk it through.'],
     ] },
 ];
 const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -669,8 +669,7 @@ ${pageHero('About <span class="outline">The studio</span>', `${SITE.location}. D
   <div class="mt">${stats()}</div>
 </div></section>
 <section class="sheet dark"><div class="container">
-  <div class="split"><div class="reveal"><div class="sec-kicker">In the news</div><h2 style="font-size:clamp(40px,5vw,80px)">Featured on <span class="outline">7NEWS</span></h2><p class="mt-s">Our multiplayer WebXR Football Mindset build, Brains, Boots &amp; Beyond VR, was picked up by Australian national news coverage.</p>
-  <div class="hero-actions">${btn('https://saltysharks.itch.io/football-mindset-experience', 'Play the build', '', ext)}</div></div>
+  <div class="split"><div class="reveal"><div class="sec-kicker">In the news</div><h2 style="font-size:clamp(40px,5vw,80px)">Featured on <span class="outline">7NEWS</span></h2><p class="mt-s">Our multiplayer WebXR Football Mindset build, Brains, Boots &amp; Beyond VR, was picked up by Australian national news coverage.</p></div>
   <div class="card reveal">${thumb({ yt: 'gzjs31G0H6Q' }, 'Brains, Boots & Beyond VR — Featured on 7NEWS', 'gzjs31G0H6Q')}</div></div>
 </div></section>
 <section class="sheet"><div class="container">
