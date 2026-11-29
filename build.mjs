@@ -374,7 +374,7 @@ const linkArrow = (href, label, extra = '') => `<a class="link-arrow" href="${hr
 const head2 = (a, b, kicker = '', p = '') => `<div class="sec-head reveal"><div>${kicker ? `<div class="sec-kicker">${kicker}</div>` : ''}<h2><span>${a}</span><span class="outline">${b}</span></h2></div>${p ? `<p>${p}</p>` : ''}</div>`;
 
 function thumb(img, title, video, badge, live) {
-  const src = img?.yt ? yt(img.yt) : img?.steam ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${img.steam}/header.jpg` : '';
+  const src = img?.yt ? yt(img.yt) : img?.steam ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${img.steam}/header.jpg` : img?.src || '';
   const inner = `<span class="ph" aria-hidden="true">${esc(title)}</span>` +
     (src ? `<img src="${src}" ${img.yt ? `data-yt="${img.yt}"` : ''} alt="${esc(title)}" loading="lazy" decoding="async">` : '') +
     (badge ? `<span class="badge${live ? ' live' : ''}">${badge}</span>` : '') +
@@ -386,7 +386,7 @@ function thumb(img, title, video, badge, live) {
 const gameCard = g => `<article class="card reveal" data-cat="${g.cat}">${thumb(g.img, g.t, g.video, g.badge, g.badge === 'Live')}
   <div class="card-body"><div class="tags">${g.tags.map(t => `<span>${t}</span>`).join('')}</div><h3>${esc(g.t)}</h3><p>${g.d}</p>
   <div class="card-links">${g.links.map(([l, u]) => linkArrow(u, l, ext)).join('')}${g.video ? linkArrow(`https://www.youtube.com/watch?v=${g.video}`, 'Watch trailer', `data-video="${g.video}" data-title="${esc(g.t)}"`) : ''}</div></div></article>`;
-const worldCard = ([name, ver, slug, vid]) => `<article class="card reveal">${thumb(vid ? { yt: vid } : null, name, null, 'Live', true)}
+const worldCard = ([name, ver, slug, vid]) => `<article class="card reveal">${thumb(vid ? { yt: vid } : { src: `assets/img/worlds/${slug}.jpg` }, name, null, 'Live', true)}
   <div class="card-body"><div class="tags"><span>Salty Sharks Metaverse</span><span>WebXR</span><span>No install</span></div><h3>${esc(name)}</h3>
   <div class="card-links">${linkArrow(SITE.worlds, 'Play on saltysharks.io', ext)}${vid ? linkArrow(`https://www.youtube.com/watch?v=${vid}`, 'Watch', `data-video="${vid}" data-title="${esc(name)}"`) : ''}</div></div></article>`;
 const videoCard = ([id, title, cat]) => `<article class="card reveal" data-cat="${cat}">${thumb({ yt: id }, title, id)}
