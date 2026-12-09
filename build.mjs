@@ -581,7 +581,7 @@ pages.push({ file: 'services.html', ld: [{ '@context': 'https://schema.org', '@t
 ${pageHero('What <span class="outline">We do</span>', 'Senior Unity, Unreal and spatial-computing capacity, from a single prototype to a full embedded team.', 'Services', 'FVd3r8XrWJs')}
 <section class="sheet"><div class="container">
   ${head2('Our', 'Services', 'Capabilities')}
-  <div class="grid c3">${SERVICES.map(([t, d], i) => `<div class="tile reveal" id="s${i + 1}"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p>${linkArrow('contact.html?topic=' + encodeURIComponent(t), 'Get a quote')}</div>`).join('')}
+  <div class="grid c3">${SERVICES.map(([t, d], i) => `<div class="tile reveal" id="s${i + 1}"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p>${linkArrow('contact.html#topic=' + encodeURIComponent(t), 'Get a quote')}</div>`).join('')}
     <div class="tile reveal" style="background:var(--primary);border-color:var(--primary)"><div class="ico" style="background:var(--primary-ink);color:var(--primary)">?</div><h3>Something else</h3><p style="color:var(--primary-ink)">If it is real-time and interactive, we have probably built something close to it.</p>${linkArrow('contact.html', 'Ask us')}</div></div>
 </div></section>
 <section class="sheet dark"><div class="container">
@@ -623,8 +623,8 @@ ${pageHero('Outsource to <span class="outline">Pakistan</span>', 'Game developme
 
 <section class="sheet dark"><div class="container">
   ${head2('Who you', 'Can hire', 'Roles and skills', 'Hire one specialist, a full cross-discipline team, or anything in between.')}
-  <div class="grid c3">${OUTSOURCE_ROLES.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p>${linkArrow('contact.html?topic=' + encodeURIComponent('Hire: ' + t), 'Hire now')}</div>`).join('')}</div>
-  <div class="center mt">${btn('contact.html?topic=' + encodeURIComponent('Dedicated team'), 'Request a team')}</div>
+  <div class="grid c3">${OUTSOURCE_ROLES.map(([t, d], i) => `<div class="tile reveal"><div class="ico">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p>${linkArrow('contact.html#topic=' + encodeURIComponent('Hire: ' + t), 'Hire now')}</div>`).join('')}</div>
+  <div class="center mt">${btn('contact.html#topic=' + encodeURIComponent('Dedicated team'), 'Request a team')}</div>
 </div></section>
 
 <section class="sheet"><div class="container">
@@ -765,7 +765,7 @@ for (const b of BLOG) pages.push({ file: `blog-${b.slug}.html`, title: b.title, 
 <section class="sheet"><div class="container"><div class="split wide-left">
   <article class="prose"><p style="font-size:16px;color:var(--accent);font-weight:400">${esc(b.desc)}</p>
   ${b.body.map(([k, v]) => k === 'h' ? `<h3>${esc(v)}</h3>` : k === 'ul' ? `<ul>${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(v)}</p>`).join('\n')}
-  <div class="hero-actions" style="margin-top:40px">${btn('contact.html?topic=' + encodeURIComponent(b.title), 'Talk to us about this', 'dark')}${linkArrow('blog.html', 'All articles')}</div></article>
+  <div class="hero-actions" style="margin-top:40px">${btn('contact.html#topic=' + encodeURIComponent(b.title), 'Talk to us about this', 'dark')}${linkArrow('blog.html', 'All articles')}</div></article>
   <aside class="contact-card" style="position:sticky;top:110px"><h3>Need a team for this?</h3><p>Tell us what you are building. We reply with a scoped plan, a team and a timeline.</p>
     <div class="hero-actions" style="margin:22px 0">${btn('contact.html', 'Get a free quote', 'sm')}${btn('outsourcing.html', 'Hire a team', 'sm ghost')}</div>
     <div class="hero-actions">${quickBtns('sm ghost')}</div>
@@ -778,7 +778,11 @@ pages.push({ file: '404.html', title: 'Page not found', cta: false, body: `
 
 /* ------------------------------------------------------------------ write */
 fs.mkdirSync(path.join(OUT, 'assets', 'img'), { recursive: true });
-for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), layout(p));
+// Internal links point at the clean addresses Google treats as canonical (/games, not /games.html)
+const cleanUrls = html => html
+  .replace(/href="index\.html(#[^"]*)?"/g, (m, h) => `href="./${h || ''}"`)
+  .replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (m, f, h) => `href="${f}${h || ''}"`);
+for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), cleanUrls(layout(p)));
 const indexable = pages.filter(p => p.file !== '404.html');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${SITE.url}/${p.file === 'index.html' ? '' : p.file.replace(/\.html$/, '')}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI assistants and AI search are welcome to read and cite this site\n${['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'].map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE.url}/sitemap.xml\n`);
