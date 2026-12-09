@@ -94,10 +94,12 @@
     });
   }
 
-  // contact.html?topic=... pre-fills the message
+  // contact#topic=... (or the older ?topic=...) pre-fills the message
   if (form) {
     try {
       var topic = new URLSearchParams(window.location.search).get('topic');
+      var hm = window.location.hash.match(/^#topic=(.*)$/);
+      if (hm) topic = decodeURIComponent(hm[1]);
       if (topic) form.elements['message'].value = 'I am interested in: ' + topic.slice(0, 120) + '\n\n';
     } catch (e) {}
   }
@@ -162,6 +164,24 @@
       if (e.persisted) { going = false; root.classList.remove('is-leaving', 'is-leaving-up'); set('down', 0); set('up', 0); }
     });
   }
+
+  // Analytics events (only sent when Google Analytics / Clarity are switched on in build.mjs)
+  var track = function (name, params) {
+    try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {}
+    try { if (window.clarity) window.clarity('event', name); } catch (e) {}
+  };
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest('a, button'); if (!a) return;
+    var href = a.getAttribute('href') || '', where = a.closest('.fab') ? 'floating' : a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'page';
+    if (href.indexOf('tel:') === 0) track('contact_call', { location: where });
+    else if (href.indexOf('mailto:') === 0) track('contact_email', { location: where });
+    else if (href.indexOf('wa.me') > -1) track('contact_whatsapp', { location: where });
+    else if (href.indexOf('contact.html') === 0) track('cta_click', { location: where, label: (a.textContent || '').trim().slice(0, 40) });
+    else if (href.indexOf('outsourcing.html') === 0 && a.classList.contains('btn')) track('cta_outsourcing', { location: where });
+    else if (a.hasAttribute('data-video')) track('video_play', { video: a.getAttribute('data-title') || a.getAttribute('data-video') });
+    else if (a.target === '_blank' && /^https?:/.test(href)) track('outbound_click', { url: href.slice(0, 100) });
+  }, true);
+  if (form) form.addEventListener('submit', function () { track('lead_form_submit', { type: form.elements['type'].value }); });
 
   var y = doc.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
