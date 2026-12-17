@@ -117,6 +117,7 @@ Send a short brief through the contact page, email azamkhan7722445@gmail.com or 
 - [Contact](https://www.iconicsparkstudio.com/contact)
 - [Privacy policies](https://www.iconicsparkstudio.com/privacy)
 - [Blog](https://www.iconicsparkstudio.com/blog)
+- [Article: Gaussian Splatting in VR: What Actually Works on a Headset](https://www.iconicsparkstudio.com/blog-gaussian-splatting-in-vr)
 - [Article: How to Outsource Game Development to Pakistan](https://www.iconicsparkstudio.com/blog-outsource-game-development-pakistan)
 - [Article: What Is WebXR, and Why "No Install" Matters](https://www.iconicsparkstudio.com/blog-what-is-webxr)
 - [Article: Digital Twins You Can Talk To: The AI Layer on Captured Reality](https://www.iconicsparkstudio.com/blog-ai-operable-digital-twins)
